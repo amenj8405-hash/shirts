@@ -1,0 +1,56 @@
+[
+  {
+    "id": "retro-sun-tee",
+    "type": "shirt",
+    "title": "Retro Sun Tee",
+    "description": "Retro striped sunset over ocean waves. Printed on the front of a cotton tee.",
+    "price": "$14.99",
+    "image": "images/shirt-placeholder-1.svg",
+    "buy": "https://cash.app/$amenjohnson13"
+  },
+  {
+    "id": "mountain-badge-tee",
+    "type": "shirt",
+    "title": "Mountain Badge Tee",
+    "description": "Circle badge with pine forest, mountains and a rising sun. Printed on the front of a cotton tee.",
+    "price": "$14.99",
+    "image": "images/shirt-placeholder-2.svg",
+    "buy": "https://cash.app/$amenjohnson13"
+  },
+  {
+    "id": "space-cat-tee",
+    "type": "shirt",
+    "title": "Space Cat Tee",
+    "description": "A cat in a space helmet with stars. Printed on the front of a cotton tee.",
+    "price": "$14.99",
+    "image": "images/shirt-placeholder-3.svg",
+    "buy": "https://cash.app/$amenjohnson13"
+  },
+  {
+    "id": "garden-robot-tee",
+    "type": "shirt",
+    "title": "Garden Robot Tee",
+    "description": "A cute round robot holding wildflowers. Printed on the front of a cotton tee.",
+    "price": "$14.99",
+    "image": "images/shirt-placeholder-4.svg",
+    "buy": "https://cash.app/$amenjohnson13"
+  },
+  {
+    "id": "milo-fox-tee",
+    "type": "shirt",
+    "title": "Milo the Fox Tee",
+    "description": "Milo, our own cartoon fox in a green scarf. Printed on the front of a cotton tee.",
+    "price": "$14.99",
+    "image": "images/shirt-placeholder-5.svg",
+    "buy": "https://cash.app/$amenjohnson13"
+  },
+  {
+    "id": "nori-dino-tee",
+    "type": "shirt",
+    "title": "Nori the Dino Tee",
+    "description": "Nori, our own cartoon dinosaur in a party hat. Printed on the front of a cotton tee.",
+    "price": "$14.99",
+    "image": "images/shirt-placeholder-6.svg",
+    "buy": "https://cash.app/$amenjohnson13"
+  }
+]

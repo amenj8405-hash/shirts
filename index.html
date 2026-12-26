@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Shirt Shop</title>
+  <meta name="description" content="T-shirts with original AI-made designs, or your own picture. $14.99 each, sizes S to XXL." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#top">AI Shirt Shop</a>
+      <ul class="nav-links">
+        <li><a href="#designs">Designs</a></li>
+        <li><a href="#make">Make a shirt</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow">AI-designed shirts, $14.99</p>
+      <h1>Wear the picture <span class="accent">you pick</span>.</h1>
+      <p class="lead">
+        Pick a design from our shop or put your own picture on a shirt. Original
+        cartoon characters and more, printed on cotton T-shirts and sent to
+        your door.
+      </p>
+      <div class="hero-actions">
+        <a class="button" href="#designs">See the designs</a>
+        <a class="button button-ghost" href="#make">Make a shirt</a>
+      </div>
+    </section>
+
+    <section id="designs" class="section">
+      <h2>Designs</h2>
+      <p>Each shirt is $14.99, in sizes S, M, L, XL and XXL. Every design is original: no logos, brands, or copied characters. Click <strong>Use this design</strong> to start an order, or pick your own picture in the Make a shirt form.</p>
+
+      <div class="cards" id="design-cards">
+        <article class="card">
+          <div class="thumb">
+            <span class="badge">Shirt</span>
+            <img src="images/shirt-placeholder-1.svg" alt="Retro Sun Tee" />
+          </div>
+          <div class="card-body">
+            <h3>Retro Sun Tee</h3>
+            <p>Retro striped sunset over ocean waves. Printed on the front of a cotton tee.</p>
+            <div class="price-row">
+              <span class="price">$14.99</span>
+              <a class="button button-small" href="#make" data-design="retro-sun-tee">Use this design</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <span class="badge">Shirt</span>
+            <img src="images/shirt-placeholder-2.svg" alt="Mountain Badge Tee" />
+          </div>
+          <div class="card-body">
+            <h3>Mountain Badge Tee</h3>
+            <p>Circle badge with pine forest, mountains and a rising sun. Printed on the front of a cotton tee.</p>
+            <div class="price-row">
+              <span class="price">$14.99</span>
+              <a class="button button-small" href="#make" data-design="mountain-badge-tee">Use this design</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <span class="badge">Shirt</span>
+            <img src="images/shirt-placeholder-3.svg" alt="Space Cat Tee" />
+          </div>
+          <div class="card-body">
+            <h3>Space Cat Tee</h3>
+            <p>A cat in a space helmet with stars. Printed on the front of a cotton tee.</p>
+            <div class="price-row">
+              <span class="price">$14.99</span>
+              <a class="button button-small" href="#make" data-design="space-cat-tee">Use this design</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <span class="badge">Shirt</span>
+            <img src="images/shirt-placeholder-4.svg" alt="Garden Robot Tee" />
+          </div>
+          <div class="card-body">
+            <h3>Garden Robot Tee</h3>
+            <p>A cute round robot holding wildflowers. Printed on the front of a cotton tee.</p>
+            <div class="price-row">
+              <span class="price">$14.99</span>
+              <a class="button button-small" href="#make" data-design="garden-robot-tee">Use this design</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <span class="badge">Shirt</span>
+            <img src="images/shirt-placeholder-5.svg" alt="Milo the Fox Tee" />
+          </div>
+          <div class="card-body">
+            <h3>Milo the Fox Tee</h3>
+            <p>Milo, our own cartoon fox in a green scarf. Printed on the front of a cotton tee.</p>
+            <div class="price-row">
+              <span class="price">$14.99</span>
+              <a class="button button-small" href="#make" data-design="milo-fox-tee">Use this design</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <span class="badge">Shirt</span>
+            <img src="images/shirt-placeholder-6.svg" alt="Nori the Dino Tee" />
+          </div>
+          <div class="card-body">
+            <h3>Nori the Dino Tee</h3>
+            <p>Nori, our own cartoon dinosaur in a party hat. Printed on the front of a cotton tee.</p>
+            <div class="price-row">
+              <span class="price">$14.99</span>
+              <a class="button button-small" href="#make" data-design="nori-dino-tee">Use this design</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="make" class="section">
+      <h2>Make your shirt</h2>
+      <p>Pick one of our designs, or put your own picture on a shirt. Fill in the form and press the button. Your email app opens with the order ready to send.</p>
+      <form class="request-form" id="order-form">
+        <label for="order-picture">Which picture on the shirt?</label>
+        <select id="order-picture" name="picture">
+          <option value="retro-sun-tee">Retro Sun Tee</option>
+          <option value="mountain-badge-tee">Mountain Badge Tee</option>
+          <option value="space-cat-tee">Space Cat Tee</option>
+          <option value="garden-robot-tee">Garden Robot Tee</option>
+          <option value="milo-fox-tee">Milo the Fox Tee</option>
+          <option value="nori-dino-tee">Nori the Dino Tee</option>
+          <option value="__own__">My own picture (I will attach it to the email)</option>
+        </select>
+        <label for="order-size">Size</label>
+        <select id="order-size" name="size">
+          <option>S</option>
+          <option>M</option>
+          <option>L</option>
+          <option>XL</option>
+          <option>XXL</option>
+        </select>
+        <label for="order-qty">How many shirts?</label>
+        <input id="order-qty" type="number" min="1" max="20" value="1" required />
+        <label for="order-email">Your email</label>
+        <input id="order-email" type="email" maxlength="200" required placeholder="you@example.com" />
+        <label class="check-line" for="order-rights">
+          <input id="order-rights" type="checkbox" required />
+          <span>The picture is mine, or it is one of the shop designs. It has no logos, brands, or copied characters.</span>
+        </label>
+        <button class="button" type="submit">Send shirt order by email</button>
+        <p class="form-note" id="order-note">The button opens your email app with the order ready to send. Shirts cost $14.99 each. Pay on Cash App at $amenjohnson13, then send your payment receipt and shipping address in the email. For your own picture, attach the picture file to the email.</p>
+      </form>
+      <p>Or email your picture to <a href="mailto:amenj8405@gmail.com">amenj8405@gmail.com</a>.</p>
+    </section>
+
+    <section id="how" class="section">
+      <h2>How it works</h2>
+      <div class="steps">
+        <div class="step">
+          <span class="step-number">1</span>
+          <h3>Pick a picture</h3>
+          <p>Use a design from the shop, or send your own picture. Your picture must be yours. It must not be a logo, a brand, or a copied cartoon character.</p>
+        </div>
+        <div class="step">
+          <span class="step-number">2</span>
+          <h3>Pay on Cash App</h3>
+          <p>Send $14.99 for each shirt to <strong>$amenjohnson13</strong> on Cash App: <a href="https://cash.app/$amenjohnson13">cash.app/$amenjohnson13</a>. Pay with your Cash App balance, a debit card, or a credit card.</p>
+        </div>
+        <div class="step">
+          <span class="step-number">3</span>
+          <h3>Get your shirt</h3>
+          <p>Email your receipt to amenj8405@gmail.com with the picture, your size and your shipping address. We print the shirt and ship it to your door.</p>
+        </div>
+      </div>
+      <p>Venmo and PayPal are coming soon. For debit and credit cards, Cash App needs a Cash App for Business account.</p>
+    </section>
+
+    <section id="contact" class="section">
+      <h2>Questions?</h2>
+      <p>Send me an email, or pay directly on Cash App.</p>
+      <div class="hero-actions">
+        <a class="button" href="https://cash.app/$amenjohnson13">Pay $amenjohnson13 on Cash App</a>
+        <a class="button button-ghost" href="mailto:amenj8405@gmail.com">amenj8405@gmail.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 AI Shirt Shop</p>
+  </footer>
+
+  <div class="chat" id="support-chat">
+    <button class="chat-toggle" id="chat-toggle" type="button" aria-expanded="false" aria-controls="chat-panel">
+      Support
+    </button>
+    <section class="chat-panel" id="chat-panel" aria-label="Shop support chat" hidden>
+      <header class="chat-head">
+        <span>Shop helper</span>
+        <button class="chat-close" id="chat-close" type="button" aria-label="Close chat">&times;</button>
+      </header>
+      <div class="chat-log" id="chat-log" role="log" aria-live="polite"></div>
+      <form class="chat-form" id="chat-form">
+        <label class="sr-only" for="chat-input">Your question</label>
+        <input id="chat-input" type="text" autocomplete="off" maxlength="300" placeholder="Ask a question..." />
+        <button class="button button-small" type="submit">Send</button>
+      </form>
+      <p class="chat-note">Answers are automatic. For a person, email <a href="mailto:amenj8405@gmail.com">amenj8405@gmail.com</a>.</p>
+    </section>
+  </div>
+
+  <script src="shirts.js" defer></script>
+  <script src="order.js" defer></script>
+  <script src="support.js" defer></script>
+</body>
+</html>
