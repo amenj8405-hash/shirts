@@ -3,14 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Shirt Shop</title>
-  <meta name="description" content="T-shirts with original AI-made designs, or your own picture. $14.99 each, sizes S to XXL." />
+  <title>Dreamframe Tees — Original art you can wear</title>
+  <meta name="description" content="Original illustrated T-shirts, or your own picture printed on a tee. $14.99 each, sizes S to XXL. Printed to order and shipped in the USA." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="site-header">
     <nav class="nav" aria-label="Main">
-      <a class="brand" href="#top">AI Shirt Shop</a>
+      <a class="brand" href="#top">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#6d3bf6" />
+          <path d="M12.2 8.5 7.5 10.8 5.5 15l3.6 1.9V24h13.8v-7.1l3.6-1.9-2-4.2-4.7-2.3a3.8 3.6 0 0 1-7.6 0Z" fill="#fff" />
+        </svg>
+        Dreamframe Tees
+      </a>
       <ul class="nav-links">
         <li><a href="#designs">Designs</a></li>
         <li><a href="#make">Make a shirt</a></li>
@@ -22,12 +29,12 @@
 
   <main id="top">
     <section class="hero">
-      <p class="eyebrow">AI-designed shirts, $14.99</p>
+      <p class="eyebrow">Original illustrated tees, $14.99</p>
       <h1>Wear the picture <span class="accent">you pick</span>.</h1>
       <p class="lead">
         Pick a design from our shop or put your own picture on a shirt. Original
-        cartoon characters and more, printed on cotton T-shirts and sent to
-        your door. Pay by debit card, credit card, or Cash App.
+        characters and illustrations on soft cotton tees, printed to order and
+        shipped to your door. Pay by debit card, credit card, or Cash App.
       </p>
       <div class="hero-actions">
         <a class="button" href="#designs">See the designs</a>
@@ -37,7 +44,7 @@
 
     <section id="designs" class="section">
       <h2>Designs</h2>
-      <p>Each shirt is $14.99, in sizes S, M, L, XL and XXL. Every design is original: no logos, brands, or copied characters. Click <strong>Use this design</strong> to start an order, or pick your own picture in the Make a shirt form.</p>
+      <p>Each shirt is $14.99, in sizes S, M, L, XL and XXL. Every design is original: no logos, brands, or copied characters. Click <strong>Use this design</strong> to start an order, or pick your own picture in the Make a shirt form. US shipping is $4.99 for the first shirt and $2.40 for each extra shirt.</p>
 
       <div class="cards" id="design-cards">
         <article class="card">
@@ -162,13 +169,36 @@
           <option value="Cash App balance">Cash App balance</option>
         </select>
         <label for="order-email">Your email</label>
-        <input id="order-email" type="email" maxlength="200" required placeholder="you@example.com" />
+        <input id="order-email" type="email" maxlength="200" required placeholder="you@example.com" autocomplete="email" />
+
+        <p class="form-part">Shipping address (United States only)</p>
+        <label for="order-name">Full name</label>
+        <input id="order-name" type="text" maxlength="120" required placeholder="Alex Johnson" autocomplete="name" />
+        <label for="order-street">Street address</label>
+        <input id="order-street" type="text" maxlength="160" required placeholder="123 Main St" autocomplete="street-address" />
+        <label for="order-apt">Apartment, suite, etc. (optional)</label>
+        <input id="order-apt" type="text" maxlength="80" placeholder="Apt 4B" autocomplete="address-line2" />
+        <div class="form-row">
+          <div class="form-field">
+            <label for="order-city">City</label>
+            <input id="order-city" type="text" maxlength="80" required placeholder="Austin" autocomplete="address-level2" />
+          </div>
+          <div class="form-field">
+            <label for="order-state">State</label>
+            <input id="order-state" type="text" maxlength="20" required placeholder="TX" autocomplete="address-level1" />
+          </div>
+          <div class="form-field">
+            <label for="order-zip">ZIP code</label>
+            <input id="order-zip" type="text" maxlength="10" required placeholder="78701" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}(-[0-9]{4})?" title="Enter a 5-digit ZIP code, like 12345" />
+          </div>
+        </div>
+
         <label class="check-line" for="order-rights">
           <input id="order-rights" type="checkbox" required />
           <span>The picture is mine, or it is one of the shop designs. It has no logos, brands, or copied characters.</span>
         </label>
         <button class="button" type="submit">Send shirt order by email</button>
-        <p class="form-note" id="order-note">The button opens your email app with the order ready to send. Shirts cost $14.99 each. Pay by debit card, credit card, or Cash App at $amenjohnson13, then send your payment receipt and shipping address in the email. For your own picture, attach the picture file to the email.</p>
+        <p class="form-note" id="order-note">The button opens your email app with the order ready to send. Shirts are $14.99 each. US shipping is $4.99 for the first shirt and $2.40 for each extra shirt. Pay by debit card, credit card, or Cash App at $amenjohnson13, then send your payment receipt in the email. For your own picture, attach the picture file to the email.</p>
       </form>
       <p>Or email your picture to <a href="mailto:amenj8405@gmail.com">amenj8405@gmail.com</a>.</p>
     </section>
@@ -184,29 +214,48 @@
         <div class="step">
           <span class="step-number">2</span>
           <h3>Pay by card or Cash App</h3>
-          <p>Pay $14.99 for each shirt at <a href="https://cash.app/$amenjohnson13">cash.app/$amenjohnson13</a>. On the payment page, pay with a debit card, a credit card (Visa, Mastercard, American Express, Discover), or your Cash App balance.</p>
+          <p>Pay at <a href="https://cash.app/$amenjohnson13">cash.app/$amenjohnson13</a>. On the payment page, pay with a debit card, a credit card (Visa, Mastercard, American Express, Discover), or your Cash App balance.</p>
         </div>
         <div class="step">
           <span class="step-number">3</span>
           <h3>Get your shirt</h3>
-          <p>Email your receipt to amenj8405@gmail.com with the picture, your size and your shipping address. We print the shirt and ship it to your door.</p>
+          <p>We print your shirt and ship it to the address in your order. We email your tracking number when it ships.</p>
         </div>
       </div>
-      <p>Venmo and PayPal are coming soon.</p>
+    </section>
+
+    <section id="shipping" class="section">
+      <h2>Shipping and returns</h2>
+      <ul class="policy-list">
+        <li><strong>Printing and delivery.</strong> Every shirt is made to order. Printing takes 2 to 5 business days. US delivery takes 2 to 5 more business days after printing.</li>
+        <li><strong>Shipping cost.</strong> $4.99 for the first shirt and $2.40 for each extra shirt in the same order. We ship inside the United States only.</li>
+        <li><strong>Tracking.</strong> We email a tracking number to the address in your order when your shirt ships.</li>
+        <li><strong>Wrong or damaged shirt.</strong> If your shirt arrives damaged or with the wrong design or size, email <a href="mailto:amenj8405@gmail.com">amenj8405@gmail.com</a> within 30 days with a photo. We will reprint it or refund you.</li>
+        <li><strong>Sizes.</strong> Shirts are made to order, so we cannot exchange a shirt for another size. Check the size chart before you order.</li>
+      </ul>
+      <table class="size-chart">
+        <caption>Size chart: chest width in inches (one side of the shirt, laid flat)</caption>
+        <thead>
+          <tr><th scope="col">Size</th><th scope="col">S</th><th scope="col">M</th><th scope="col">L</th><th scope="col">XL</th><th scope="col">XXL</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Chest width</th><td>18</td><td>20</td><td>22</td><td>24</td><td>26</td></tr>
+        </tbody>
+      </table>
     </section>
 
     <section id="contact" class="section">
       <h2>Questions?</h2>
-      <p>Send me an email, or pay directly on Cash App with a debit card, a credit card, or your Cash App balance.</p>
+      <p>Email us and we will write back. Or pay at Cash App with a debit card, a credit card, or your Cash App balance.</p>
       <div class="hero-actions">
-        <a class="button" href="https://cash.app/$amenjohnson13">Pay $amenjohnson13 with card or Cash App</a>
+        <a class="button" href="https://cash.app/$amenjohnson13">Pay by card or Cash App</a>
         <a class="button button-ghost" href="mailto:amenj8405@gmail.com">amenj8405@gmail.com</a>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 AI Shirt Shop</p>
+    <p>&copy; 2026 Dreamframe Tees. Shirts are printed to order and shipped inside the United States.</p>
   </footer>
 
   <div class="chat" id="support-chat">
