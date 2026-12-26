@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://text.pollinations.ai https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self' mailto:; frame-src 'none'; worker-src 'none'; manifest-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data: https://upload.wikimedia.org; media-src 'self'; connect-src 'self' https://text.pollinations.ai https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self' mailto:; frame-src 'none'; worker-src 'none'; manifest-src 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Dreamframe Tees — Original art you can wear</title>
-  <meta name="description" content="Original illustrated T-shirts, or your own picture printed on a tee. $14.99 each, sizes S to XXL. Printed to order and shipped in the USA." />
+  <meta name="description" content="Classic masterpieces like the Mona Lisa, and original football art, printed on T-shirts. Or your own picture on a tee. $14.99 each, sizes S to XXL. Printed to order and shipped in the USA." />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="offer.css" />
@@ -34,12 +34,12 @@
 
   <main id="top">
     <section class="hero">
-      <p class="eyebrow">Original illustrated tees, <span class="js-price" data-regular="$14.99">$11.99</span></p>
+      <p class="eyebrow">Classic masterpieces and original art, <span class="js-price" data-regular="$14.99">$11.99</span></p>
       <h1>Wear the picture <span class="accent">you pick</span>.</h1>
       <p class="lead">
-        Pick a design from our shop or put your own picture on a shirt. Original
-        characters and illustrations on soft cotton tees, printed to order and
-        shipped to your door. Pay by card, or with Cash App.
+        Wear a classic masterpiece, like the Mona Lisa, or our own football
+        art. You can also put your own picture on a shirt. Soft cotton tees,
+        printed to order and shipped to your door. Pay by card, or with Cash App.
       </p>
       <p class="launch-offer"><strong>Launch offer:</strong> 20% off every shirt until March 31, 2027.</p>
       <div class="hero-actions">
@@ -50,95 +50,149 @@
 
     <section id="designs" class="section">
       <h2>Designs</h2>
-      <p>Each shirt is <span class="js-price" data-regular="$14.99">$11.99</span>, in sizes S, M, L, XL and XXL. Every design is original: no logos, brands, or copied characters. Click <strong>Use this design</strong> to start an order, or pick your own picture in the Make a shirt form. US shipping is $4.99 for the first shirt and $2.40 for each extra shirt.</p>
+      <p>Each shirt is <span class="js-price" data-regular="$14.99">$11.99</span>, in sizes S, M, L, XL and XXL. Our gallery prints famous art that is free for anyone to use (public domain): the Mona Lisa, The Great Wave, Starry Night, and more. The two football designs are original art made for Dreamframe Tees. No team logos, brands, or copyrighted characters. Click <strong>Use this design</strong> to start an order, or pick your own picture in the Make a shirt form. US shipping is $4.99 for the first shirt and $2.40 for each extra shirt.</p>
 
       <div class="cards" id="design-cards">
         <article class="card">
           <div class="thumb">
+            <div class="mockup">
+              <img class="mockup-tee" src="images/tee-cream.svg" alt="" />
+              <img class="mockup-print print-tall" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/960px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg" alt="Mona Lisa Tee" loading="lazy" />
+            </div>
             <span class="badge">Shirt</span>
-            <img src="images/shirt-placeholder-1.svg" alt="Retro Sun Tee" />
           </div>
           <div class="card-body">
-            <h3>Retro Sun Tee</h3>
-            <p>Retro striped sunset over ocean waves. Printed on the front of a cotton tee.</p>
+            <h3>Mona Lisa Tee</h3>
+            <p>Leonardo da Vinci's Mona Lisa (about 1503 to 1519). The world's most famous smile, printed on the front of a cream cotton tee.</p>
             <div class="price-row">
               <span class="price">$14.99</span>
-              <a class="button button-small" href="#make" data-design="retro-sun-tee">Use this design</a>
+              <a class="button button-small" href="#make" data-design="mona-lisa-tee">Use this design</a>
             </div>
           </div>
         </article>
 
         <article class="card">
           <div class="thumb">
+            <div class="mockup">
+              <img class="mockup-tee" src="images/tee-navy.svg" alt="" />
+              <img class="mockup-print print-landscape" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/The_Great_Wave_off_Kanagawa.jpg/960px-The_Great_Wave_off_Kanagawa.jpg" alt="The Great Wave Tee" loading="lazy" />
+            </div>
             <span class="badge">Shirt</span>
-            <img src="images/shirt-placeholder-2.svg" alt="Mountain Badge Tee" />
           </div>
           <div class="card-body">
-            <h3>Mountain Badge Tee</h3>
-            <p>Circle badge with pine forest, mountains and a rising sun. Printed on the front of a cotton tee.</p>
+            <h3>The Great Wave Tee</h3>
+            <p>The Great Wave off Kanagawa by Katsushika Hokusai (1831). A huge wave curls over two boats, printed on the front of a navy cotton tee.</p>
             <div class="price-row">
               <span class="price">$14.99</span>
-              <a class="button button-small" href="#make" data-design="mountain-badge-tee">Use this design</a>
+              <a class="button button-small" href="#make" data-design="great-wave-tee">Use this design</a>
             </div>
           </div>
         </article>
 
         <article class="card">
           <div class="thumb">
+            <div class="mockup">
+              <img class="mockup-tee" src="images/tee-white.svg" alt="" />
+              <img class="mockup-print print-square" src="images/designs/gridiron-legends.svg" alt="Gridiron Legends Tee" loading="lazy" />
+            </div>
             <span class="badge">Shirt</span>
-            <img src="images/shirt-placeholder-3.svg" alt="Space Cat Tee" />
           </div>
           <div class="card-body">
-            <h3>Space Cat Tee</h3>
-            <p>A cat in a space helmet with stars. Printed on the front of a cotton tee.</p>
+            <h3>Gridiron Legends Tee</h3>
+            <p>Our own retro poster art of a football player throwing a pass. No team, no real player, just the game. Printed on the front of a white cotton tee.</p>
             <div class="price-row">
               <span class="price">$14.99</span>
-              <a class="button button-small" href="#make" data-design="space-cat-tee">Use this design</a>
+              <a class="button button-small" href="#make" data-design="gridiron-legends-tee">Use this design</a>
             </div>
           </div>
         </article>
 
         <article class="card">
           <div class="thumb">
+            <div class="mockup">
+              <img class="mockup-tee" src="images/tee-sand.svg" alt="" />
+              <img class="mockup-print print-landscape" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/960px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg" alt="Starry Night Tee" loading="lazy" />
+            </div>
             <span class="badge">Shirt</span>
-            <img src="images/shirt-placeholder-4.svg" alt="Garden Robot Tee" />
           </div>
           <div class="card-body">
-            <h3>Garden Robot Tee</h3>
-            <p>A cute round robot holding wildflowers. Printed on the front of a cotton tee.</p>
+            <h3>Starry Night Tee</h3>
+            <p>The Starry Night by Vincent van Gogh (1889). A swirling night sky over a quiet village, printed on the front of a sand cotton tee.</p>
             <div class="price-row">
               <span class="price">$14.99</span>
-              <a class="button button-small" href="#make" data-design="garden-robot-tee">Use this design</a>
+              <a class="button button-small" href="#make" data-design="starry-night-tee">Use this design</a>
             </div>
           </div>
         </article>
 
         <article class="card">
           <div class="thumb">
+            <div class="mockup">
+              <img class="mockup-tee" src="images/tee-sand.svg" alt="" />
+              <img class="mockup-print print-square" src="images/designs/golden-goal.svg" alt="Golden Goal Tee" loading="lazy" />
+            </div>
             <span class="badge">Shirt</span>
-            <img src="images/shirt-placeholder-5.svg" alt="Milo the Fox Tee" />
           </div>
           <div class="card-body">
-            <h3>Milo the Fox Tee</h3>
-            <p>Milo, our own cartoon fox in a green scarf. Printed on the front of a cotton tee.</p>
+            <h3>Golden Goal Tee</h3>
+            <p>Our own retro poster art of a football player scoring a bicycle kick. No team, no real player, just the moment. Printed on the front of a sand cotton tee.</p>
             <div class="price-row">
               <span class="price">$14.99</span>
-              <a class="button button-small" href="#make" data-design="milo-fox-tee">Use this design</a>
+              <a class="button button-small" href="#make" data-design="golden-goal-tee">Use this design</a>
             </div>
           </div>
         </article>
 
         <article class="card">
           <div class="thumb">
+            <div class="mockup">
+              <img class="mockup-tee" src="images/tee-black.svg" alt="" />
+              <img class="mockup-print print-portrait" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/1665_Girl_with_a_Pearl_Earring.jpg/960px-1665_Girl_with_a_Pearl_Earring.jpg" alt="Girl with a Pearl Earring Tee" loading="lazy" />
+            </div>
             <span class="badge">Shirt</span>
-            <img src="images/shirt-placeholder-6.svg" alt="Nori the Dino Tee" />
           </div>
           <div class="card-body">
-            <h3>Nori the Dino Tee</h3>
-            <p>Nori, our own cartoon dinosaur in a party hat. Printed on the front of a cotton tee.</p>
+            <h3>Girl with a Pearl Earring Tee</h3>
+            <p>Girl with a Pearl Earring by Johannes Vermeer (about 1665). The famous look over the shoulder, printed on the front of a black cotton tee.</p>
             <div class="price-row">
               <span class="price">$14.99</span>
-              <a class="button button-small" href="#make" data-design="nori-dino-tee">Use this design</a>
+              <a class="button button-small" href="#make" data-design="pearl-earring-tee">Use this design</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <div class="mockup">
+              <img class="mockup-tee" src="images/tee-heather.svg" alt="" />
+              <img class="mockup-print print-portrait" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Edvard_Munch%2C_1893%2C_The_Scream%2C_oil%2C_tempera_and_pastel_on_cardboard%2C_91_x_73_cm%2C_National_Gallery_of_Norway.jpg/960px-Edvard_Munch%2C_1893%2C_The_Scream%2C_oil%2C_tempera_and_pastel_on_cardboard%2C_91_x_73_cm%2C_National_Gallery_of_Norway.jpg" alt="The Scream Tee" loading="lazy" />
+            </div>
+            <span class="badge">Shirt</span>
+          </div>
+          <div class="card-body">
+            <h3>The Scream Tee</h3>
+            <p>The Scream by Edvard Munch (1893). The famous cry under a burning sky, printed on the front of a heather grey cotton tee.</p>
+            <div class="price-row">
+              <span class="price">$14.99</span>
+              <a class="button button-small" href="#make" data-design="the-scream-tee">Use this design</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <div class="mockup">
+              <img class="mockup-tee" src="images/tee-black.svg" alt="" />
+              <img class="mockup-print print-square" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg/960px-The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg" alt="The Kiss Tee" loading="lazy" />
+            </div>
+            <span class="badge">Shirt</span>
+          </div>
+          <div class="card-body">
+            <h3>The Kiss Tee</h3>
+            <p>The Kiss by Gustav Klimt (1907 to 1908). Two lovers wrapped in gold, printed on the front of a black cotton tee.</p>
+            <div class="price-row">
+              <span class="price">$14.99</span>
+              <a class="button button-small" href="#make" data-design="the-kiss-tee">Use this design</a>
             </div>
           </div>
         </article>
@@ -151,12 +205,14 @@
       <form class="request-form" id="order-form">
         <label for="order-picture">Which picture on the shirt?</label>
         <select id="order-picture" name="picture">
-          <option value="retro-sun-tee">Retro Sun Tee</option>
-          <option value="mountain-badge-tee">Mountain Badge Tee</option>
-          <option value="space-cat-tee">Space Cat Tee</option>
-          <option value="garden-robot-tee">Garden Robot Tee</option>
-          <option value="milo-fox-tee">Milo the Fox Tee</option>
-          <option value="nori-dino-tee">Nori the Dino Tee</option>
+          <option value="mona-lisa-tee">Mona Lisa Tee</option>
+          <option value="great-wave-tee">The Great Wave Tee</option>
+          <option value="gridiron-legends-tee">Gridiron Legends Tee</option>
+          <option value="starry-night-tee">Starry Night Tee</option>
+          <option value="golden-goal-tee">Golden Goal Tee</option>
+          <option value="pearl-earring-tee">Girl with a Pearl Earring Tee</option>
+          <option value="the-scream-tee">The Scream Tee</option>
+          <option value="the-kiss-tee">The Kiss Tee</option>
           <option value="__own__">My own picture (I will attach it to the email)</option>
         </select>
         <label for="order-size">Size</label>
