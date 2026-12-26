@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://text.pollinations.ai; object-src 'none'; base-uri 'none'; form-action 'self' mailto:; frame-src 'none'; worker-src 'none'; manifest-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://text.pollinations.ai https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self' mailto:; frame-src 'none'; worker-src 'none'; manifest-src 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Dreamframe Tees — Original art you can wear</title>
   <meta name="description" content="Original illustrated T-shirts, or your own picture printed on a tee. $14.99 each, sizes S to XXL. Printed to order and shipped in the USA." />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="offer.css" />
+  <link rel="stylesheet" href="account.css" />
 </head>
 <body>
   <header class="site-header">
@@ -26,6 +27,7 @@
         <li><a href="#make">Make a shirt</a></li>
         <li><a href="#how">How it works</a></li>
         <li><a href="#contact">Contact</a></li>
+        <li class="nav-account-item"><button class="nav-account" id="account-toggle" type="button" aria-expanded="false" aria-controls="account-panel" hidden>Log in</button></li>
       </ul>
     </nav>
   </header>
@@ -234,7 +236,7 @@
       <ul class="policy-list">
         <li><strong>Printing and delivery.</strong> Every shirt is made to order. Printing takes 2 to 5 business days. US delivery takes 2 to 5 more business days after printing.</li>
         <li><strong>Shipping cost.</strong> $4.99 for the first shirt and $2.40 for each extra shirt in the same order. We ship inside the United States only.</li>
-        <li><strong>Tracking.</strong> We email a tracking number to the address in your order when your shirt ships.</li>
+        <li><strong>Tracking.</strong> We email a tracking number to the address in your order when your shirt arrives.</li>
         <li><strong>Wrong or damaged shirt.</strong> If your shirt arrives damaged or with the wrong design or size, email <a href="mailto:amenj8405@gmail.com">amenj8405@gmail.com</a> within 30 days with a photo. We will reprint it or refund you.</li>
         <li><strong>Sizes.</strong> Shirts are made to order, so we cannot exchange a shirt for another size. Check the size chart before you order.</li>
       </ul>
@@ -263,6 +265,35 @@
     <p>&copy; 2026 Dreamframe Tees. Shirts are printed to order and shipped inside the United States.</p>
   </footer>
 
+  <div class="account-panel" id="account-panel" aria-label="Your account" hidden>
+    <header class="account-head">
+      <span id="account-title">Log in or sign up</span>
+      <button class="chat-close" id="account-close" type="button" aria-label="Close account">&times;</button>
+    </header>
+    <div id="account-auth">
+      <div class="account-tabs">
+        <button type="button" class="account-tab is-on" id="tab-login">Log in</button>
+        <button type="button" class="account-tab" id="tab-signup">Sign up</button>
+      </div>
+      <form class="account-form" id="account-form">
+        <label for="account-email">Email</label>
+        <input id="account-email" type="email" required maxlength="200" autocomplete="email" placeholder="you@example.com" />
+        <label for="account-pass">Password (8 or more characters)</label>
+        <input id="account-pass" type="password" required minlength="8" maxlength="100" autocomplete="current-password" placeholder="Password" />
+        <button class="button button-small" type="submit" id="account-submit">Log in</button>
+        <p class="form-note" id="account-msg" role="status"></p>
+      </form>
+    </div>
+    <div id="account-in" hidden>
+      <p class="form-note" id="account-who"></p>
+      <h3>Your last order</h3>
+      <div class="account-orders" id="account-orders"></div>
+      <p class="form-note" id="account-save-msg" role="status"></p>
+      <div class="account-sep"></div>
+      <button class="button button-small button-ghost" type="button" id="account-logout">Log out</button>
+    </div>
+  </div>
+
   <div class="chat" id="support-chat">
     <button class="chat-toggle" id="chat-toggle" type="button" aria-expanded="false" aria-controls="chat-panel">
       Support
@@ -285,5 +316,7 @@
   <script src="shirts.js" defer></script>
   <script src="order.js" defer></script>
   <script src="support.js" defer></script>
+  <script src="account-config.js" defer></script>
+  <script src="account.js" defer></script>
 </body>
 </html>
