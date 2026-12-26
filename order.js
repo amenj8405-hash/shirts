@@ -4,6 +4,7 @@
   var sizeEl = document.getElementById("order-size");
   var qtyEl = document.getElementById("order-qty");
   var payEl = document.getElementById("order-pay");
+  var payNote = document.getElementById("pay-note");
   var emailEl = document.getElementById("order-email");
   var nameEl = document.getElementById("order-name");
   var streetEl = document.getElementById("order-street");
@@ -98,6 +99,20 @@
   // Cards made by shirts.js may not exist yet. Listen on the document too.
   document.addEventListener("click", onPick);
 
+  function updatePayNote() {
+    if (!payNote || !payEl) return;
+    if (payEl.value === "Cash App") {
+      payNote.textContent =
+        "Open the Cash App app, tap Pay, enter $amenjohnson13, and send the total. Then send your payment receipt in the email.";
+    } else {
+      payNote.textContent =
+        "Open cash.app/$amenjohnson13 in a browser, tap Pay by card, and pay the total with a debit or credit card. Then send your payment receipt in the email.";
+    }
+  }
+
+  if (payEl) payEl.addEventListener("change", updatePayNote);
+  updatePayNote();
+
   select.addEventListener("change", function () {
     if (!note) return;
     if (select.value === OWN) {
@@ -130,6 +145,10 @@
     var shirtsTotal = PRICE * qty;
     var shipping = SHIP_FIRST + SHIP_EXTRA * (qty - 1);
     var total = shirtsTotal + shipping;
+    var payLine =
+      pay === "Cash App"
+        ? "I will send the money in the Cash App app to $amenjohnson13 and send my receipt.\n"
+        : "I will pay by debit or credit card at https://cash.app/$amenjohnson13 and send my receipt.\n";
 
     var address =
       (fullName ? fullName + "\n" : "") +
@@ -149,7 +168,7 @@
       "How I will pay: " + pay + "\n" +
       "My email: " + email + "\n\n" +
       "Ship to:\n" + address + "\n\n" +
-      "I will pay at https://cash.app/$amenjohnson13 and send my receipt.\n" +
+      payLine +
       (own
         ? "\nMy picture is attached. It is my own picture and has no logos, brands, or copied characters.\n"
         : "") +
