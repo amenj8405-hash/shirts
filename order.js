@@ -40,7 +40,17 @@
     return "Shop design";
   }
 
+  function selectValue(value) {
+    for (var k = 0; k < select.options.length; k++) {
+      if (select.options[k].value === value) {
+        select.value = value;
+        return;
+      }
+    }
+  }
+
   function fillOptions(items) {
+    items = Array.isArray(items) ? items : [];
     designs = items;
     select.textContent = "";
     items.forEach(function (item) {
@@ -67,10 +77,9 @@
   function onPick(e) {
     var link = e.target.closest ? e.target.closest("[data-design]") : null;
     if (!link) return;
-    picked = link.getAttribute("data-design");
-    if (select.querySelector('option[value="' + picked + '"]')) {
-      select.value = picked;
-    }
+    picked = link.getAttribute("data-design") || "";
+    // Set the value by walking the list, never by building a selector.
+    selectValue(picked);
     if (note) {
       note.textContent =
         "Good pick! " +
