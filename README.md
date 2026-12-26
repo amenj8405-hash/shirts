@@ -25,8 +25,9 @@ price text in `index.html`, `order.js` (PRICE) and `support.js`.
 - `images/` holds the shirt mockup pictures. `images/shirts/` holds the shirt
   design files made by the bot.
 - `order.js` runs the Make your shirt form. The buyer picks a shop design or
-  "My own picture", picks a size and a number, and the button opens their email
-  app with the order ready to send to amenj8405@gmail.com.
+  "My own picture", picks a size, a number and a payment method (card or Cash
+  App), and the button opens their email app with the order ready to send to
+  amenj8405@gmail.com.
 - `support.js` is the support chat helper. It uses the free Pollinations text
   API and has set answers when the API is busy. It also has the "Email the
   owner" button when a visitor asks for a person.
@@ -41,8 +42,9 @@ price text in `index.html`, `order.js` (PRICE) and `support.js`.
 
 1. The buyer picks a design from the shop, or picks "My own picture" and
    attaches the picture file to the email.
-2. The buyer pays $14.99 for each shirt on Cash App to `$amenjohnson13`
-   (https://cash.app/$amenjohnson13).
+2. The buyer pays $14.99 for each shirt at https://cash.app/$amenjohnson13
+   with a debit card, a credit card (Visa, Mastercard, American Express,
+   Discover), or Cash App.
 3. The buyer emails the receipt to amenj8405@gmail.com with the picture, size
    and shipping address.
 4. The owner prints the shirt and ships it to the buyer.
@@ -64,6 +66,29 @@ design file, set your price, and they print and ship each order.
   print a logo, a brand, a famous character, a real person's photo, hate,
   violence, drugs, or sexual content. Refund the buyer and explain why.
 - If a picture looks like a copy of something famous, do not print it.
+
+## Turn on card payments
+
+Card payments need a Cash App for Business account. A personal Cash App account
+can only receive money from other Cash App accounts. To turn on cards for the
+same link:
+
+1. Open the Cash App app. Tap the profile icon (top right), then **Create a
+   business account**. Follow the steps to verify your identity and business.
+2. Move the `$amenjohnson13` cashtag to the business account when Cash App
+   asks. If you pick a new cashtag instead, send it to me and I will update
+   the links on both sites, `shirts.json`, `order.js`, and the bots.
+3. Test it: open https://cash.app/$amenjohnson13 in a private browser window.
+   When you see the card form (debit or credit card), cards are on. A green
+   business badge shows in the app.
+
+Cash App takes a fee from each business payment: 2.6% + $0.15 on payments
+from a Cash App account. Other card fees are shown in the app. Cash App does
+not support every business type (for example partnerships and large
+corporations); see https://cash.app/help/us/en-US/6546.
+
+If you would rather use another card service, Stripe Payment Links need a
+Stripe account. Send me the links and I will add them to the order form.
 
 ## Shirt safety rules (keep the shop from getting banned)
 
