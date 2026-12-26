@@ -13,16 +13,32 @@ Each shirt costs $14.99, in sizes S, M, L, XL and XXL.
 US shipping is $4.99 for the first shirt and $2.40 for each extra shirt.
 The shop ships inside the United States only.
 
-The price is fair: the print base cost is about $9.50, and card fees are about
-$0.73, so the owner keeps about $4.76 per shirt before payment for time. The
-buyer also pays the shipping cost.
-
 To change the price, edit `shirts.json` (the cards), `price` in
 `bot/shirt_prompts.json`, `DEFAULT_PRICE` in `bot/make_shirt.py`, and the
 price text in `index.html`, `order.js` (PRICE) and `support.js`.
 
 To change shipping, edit `SHIP_FIRST` and `SHIP_EXTRA` in `order.js`, and the
 shipping text in `index.html` and `support.js`.
+
+## Launch offer (first 3 months)
+
+20% off every shirt until March 31, 2027: each shirt is $11.99 instead of
+$14.99. Shipping stays the same ($4.99 for the first shirt, $2.40 for each
+extra shirt).
+
+How it works: `shirts.json` and the bot keep the regular price ($14.99).
+`shirts.js`, `order.js` and `support.js` show the 20% offer while the date is
+on or before March 31, 2027 (`OFFER_END`). The banner, the card prices, the
+old price, the order email total, and the chat answers all switch back by
+themselves after that date. The banner style lives in `offer.css`.
+
+Note on margin: at $11.99 the print base cost (about $9.50) and card fees
+(about $0.65) leave about $1.84 per shirt before payment for your time. That is
+fine for a 3 month launch offer. It ends by itself on April 1, 2027.
+
+To change or end the offer, edit `OFFER_END` and `OFFER_RATE` in `shirts.js`,
+the `OFFER_END` date in `order.js` and `support.js`, then edit the price text
+in `index.html`, `order.js` and `support.js`.
 
 ## Files
 
@@ -47,7 +63,8 @@ shipping text in `index.html` and `support.js`.
   it to the top of `shirts.json`.
 - `.github/workflows/make-shirt.yml` runs the shirt bot every Wednesday, and
   also when you start it by hand.
-- `styles.css` is the page style.
+- `styles.css` is the page style. `offer.css` holds the launch offer banner and
+  sale price styles.
 
 ## How a shirt order works
 
