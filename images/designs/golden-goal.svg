@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <defs>
+    <radialGradient id="g2" cx="0.5" cy="0.45" r="0.8">
+      <stop offset="0" stop-color="#185240"/>
+      <stop offset="1" stop-color="#0a2a1f"/>
+    </radialGradient>
+    <clipPath id="diskc2"><circle cx="505" cy="462" r="290"/></clipPath>
+  </defs>
+  <rect width="1000" height="1000" fill="url(#g2)"/>
+  <circle cx="505" cy="462" r="290" fill="#f0b429"/>
+  <!-- diagonal cream bands across the disc for a poster look -->
+  <g clip-path="url(#diskc2)" opacity="0.16">
+    <path d="M 150,650 L 700,100 M 260,760 L 810,210 M 370,870 L 920,320" stroke="#0a2a1f" stroke-width="26"/>
+  </g>
+  <circle cx="505" cy="462" r="316" fill="none" stroke="#f0b429" stroke-opacity="0.5" stroke-width="5"/>
+  <circle cx="505" cy="462" r="346" fill="none" stroke="#f5edda" stroke-opacity="0.14" stroke-width="3"/>
+
+  <path d="M 120,126 Q 124.32,145.68 144,150 Q 124.32,154.32 120,174 Q 115.68,154.32 96,150 Q 115.68,145.68 120,126 Z" fill="#f5edda" opacity="0.9"/>
+  <path d="M 872,112 Q 875.24,126.76 890,130 Q 875.24,133.24 872,148 Q 868.76,133.24 854,130 Q 868.76,126.76 872,112 Z" fill="#f0b429" opacity="0.95"/>
+  <path d="M 150,606 Q 152.52,617.48 164,620 Q 152.52,622.52 150,634 Q 147.48,622.52 136,620 Q 147.48,617.48 150,606 Z" fill="#f5edda" opacity="0.6"/>
+  <path d="M 905,544 Q 907.88,557.12 921,560 Q 907.88,562.88 905,576 Q 902.12,562.88 889,560 Q 902.12,557.12 905,544 Z" fill="#f0b429" opacity="0.8"/>
+
+  <!-- grass -->
+  <path d="M 0,872 C 140,848 280,892 440,878 C 610,864 740,896 1000,862 L 1000,1000 L 0,1000 Z" fill="#082018"/>
+  <ellipse cx="480" cy="858" rx="260" ry="26" fill="#061812" opacity="0.9"/>
+
+  <!-- duotone shadow figure -->
+  <g transform="translate(12,14)" fill="none" stroke="#c43f1c" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 425,588 L 590,548" stroke-width="120"/>
+    <path d="M 590,544 L 696,458 L 764,352" stroke-width="60"/>
+    <path d="M 586,556 L 700,624 L 712,738" stroke-width="60"/>
+    <path d="M 404,610 L 302,736 L 240,802" stroke-width="48"/>
+    <path d="M 424,566 L 318,548 L 250,492" stroke-width="48"/>
+    <circle cx="352" cy="628" r="58" fill="#c43f1c" stroke="none"/>
+    <path d="M 764,352 L 812,330" stroke-width="44"/>
+    <path d="M 712,738 L 756,772" stroke-width="44"/>
+  </g>
+
+  <!-- cream main figure -->
+  <g fill="none" stroke="#f5edda" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 425,588 L 590,548" stroke-width="120"/>
+    <path d="M 590,544 L 696,458 L 764,352" stroke-width="60"/>
+    <path d="M 586,556 L 700,624 L 712,738" stroke-width="60"/>
+    <path d="M 404,610 L 302,736 L 240,802" stroke-width="48"/>
+    <path d="M 424,566 L 318,548 L 250,492" stroke-width="48"/>
+    <circle cx="352" cy="628" r="58" fill="#f5edda" stroke="none"/>
+    <path d="M 764,352 L 812,330" stroke="#e4572e" stroke-width="44"/>
+    <path d="M 712,738 L 756,772" stroke="#e4572e" stroke-width="44"/>
+  </g>
+  <!-- kit accents -->
+  <path d="M 330,640 Q 350,668 380,668" fill="none" stroke="#e4572e" stroke-width="16" stroke-linecap="round"/>
+
+  <!-- motion arcs around the ball -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M 742,214 A 118 118 0 0 0 716,330" stroke="#f5edda" stroke-width="8" opacity="0.85"/>
+    <path d="M 712,178 A 150 150 0 0 0 694,352" stroke="#f0b429" stroke-width="7" opacity="0.7"/>
+    <path d="M 684,146 A 182 182 0 0 0 672,368" stroke="#e4572e" stroke-width="6" opacity="0.7"/>
+  </g>
+
+  <!-- football (soccer ball) -->
+  <circle cx="838" cy="264" r="66" fill="#f5edda"/>
+  <g fill="#0e3527">
+    <polygon points="838.0,240.0 860.8,256.6 852.1,283.4 823.9,283.4 815.2,256.6"/>
+    <polygon points="838.0,202.0 852.3,212.4 846.8,229.1 829.2,229.1 823.7,212.4"/>
+    <polygon points="897.0,244.8 891.5,261.6 873.9,261.6 868.4,244.8 882.7,234.5"/>
+    <polygon points="874.4,314.2 856.8,314.2 851.4,297.4 865.6,287.0 879.9,297.4"/>
+    <polygon points="801.6,314.2 796.1,297.4 810.4,287.0 824.6,297.4 819.2,314.2"/>
+    <polygon points="779.0,244.8 793.3,234.5 807.6,244.8 802.1,261.6 784.5,261.6"/>
+  </g>
+
+  <!-- grass blades -->
+  <g fill="none" stroke="#2f7d5c" stroke-width="7" stroke-linecap="round" opacity="0.85">
+    <path d="M 90,900 L 82,868 M 122,912 L 120,880 M 250,900 L 246,870 M 500,896 L 496,864 M 530,902 L 536,872 M 760,900 L 766,868 M 790,908 L 800,878 M 900,892 L 906,864"/>
+  </g>
+</svg>

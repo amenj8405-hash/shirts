@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <defs>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.78">
+      <stop offset="0" stop-color="#254470"/>
+      <stop offset="1" stop-color="#0c1a33"/>
+    </radialGradient>
+    <pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse">
+      <circle cx="6.5" cy="6.5" r="2.4" fill="#0c1a33" opacity="0.20"/>
+    </pattern>
+    <clipPath id="diskc"><circle cx="500" cy="400" r="272"/></clipPath>
+  </defs>
+  <rect width="1000" height="1000" fill="url(#glow)"/>
+  <circle cx="500" cy="400" r="272" fill="#e9a825"/>
+  <rect x="200" y="100" width="600" height="620" fill="url(#dots)" clip-path="url(#diskc)"/>
+  <circle cx="500" cy="400" r="298" fill="none" stroke="#e9a825" stroke-opacity="0.5" stroke-width="5"/>
+  <circle cx="500" cy="400" r="330" fill="none" stroke="#f4ead4" stroke-opacity="0.14" stroke-width="3"/>
+
+  <path d="M 140,124 Q 144.68,145.32 166,150 Q 144.68,154.68 140,176 Q 135.32,154.68 114,150 Q 135.32,145.32 140,124 Z" fill="#f4ead4" opacity="0.9"/>
+  <path d="M 858,92 Q 861.6,108.4 878,112 Q 861.6,115.6 858,132 Q 854.4,115.6 838,112 Q 854.4,108.4 858,92 Z" fill="#e9a825" opacity="0.95"/>
+  <path d="M 880,575 Q 882.7,587.3 895,590 Q 882.7,592.7 880,605 Q 877.3,592.7 865,590 Q 877.3,587.3 880,575 Z" fill="#f4ead4" opacity="0.6"/>
+  <path d="M 120,622 Q 123.24,636.76 138,640 Q 123.24,643.24 120,658 Q 116.76,643.24 102,640 Q 116.76,636.76 120,622 Z" fill="#e9a825" opacity="0.8"/>
+  <path d="M 790,168 Q 792.16,177.84 802,180 Q 792.16,182.16 790,192 Q 787.84,182.16 778,180 Q 787.84,177.84 790,168 Z" fill="#f4ead4" opacity="0.7"/>
+
+  <ellipse cx="565" cy="838" rx="280" ry="30" fill="#071224" opacity="0.9"/>
+
+  <!-- duotone shadow figure (burnt orange) -->
+  <g transform="translate(13,15)" fill="none" stroke="#b8411f" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 578,352 L 566,590" stroke-width="150"/>
+    <path d="M 600,590 L 712,648 L 750,750" stroke-width="66"/>
+    <path d="M 512,594 L 432,692 L 360,764" stroke-width="66"/>
+    <path d="M 510,384 L 402,326 L 440,214" stroke-width="60"/>
+    <path d="M 632,382 L 724,422 L 806,392" stroke-width="54"/>
+    <circle cx="582" cy="262" r="62" fill="#b8411f" stroke="none"/>
+    <path d="M 750,750 L 800,776" stroke-width="42"/>
+    <path d="M 360,764 L 314,744" stroke-width="42"/>
+    <ellipse cx="446" cy="168" rx="60" ry="35" transform="rotate(-32 446 168)" fill="#b8411f" stroke="none"/>
+  </g>
+
+  <!-- cream main figure -->
+  <g fill="none" stroke="#f4ead4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 578,352 L 566,590" stroke-width="150"/>
+    <path d="M 600,590 L 712,648 L 750,750" stroke-width="66"/>
+    <path d="M 512,594 L 432,692 L 360,764" stroke-width="66"/>
+    <path d="M 510,384 L 402,326 L 440,214" stroke-width="60"/>
+    <path d="M 632,382 L 724,422 L 806,392" stroke-width="54"/>
+    <circle cx="582" cy="262" r="62" fill="#f4ead4" stroke="none"/>
+    <!-- shoes -->
+    <path d="M 750,750 L 800,776" stroke="#e2572b" stroke-width="42"/>
+    <path d="M 360,764 L 314,744" stroke="#e2572b" stroke-width="42"/>
+  </g>
+
+  <!-- jersey + helmet accents -->
+  <path d="M 498,384 Q 574,336 654,372" fill="none" stroke="#e2572b" stroke-width="28" stroke-linecap="round"/>
+  <path d="M 540,212 Q 584,188 626,220" fill="none" stroke="#e2572b" stroke-width="16" stroke-linecap="round"/>
+  <path d="M 630,246 C 662,246 684,256 686,268 M 632,278 C 660,282 680,288 682,294 M 678,258 L 680,292" fill="none" stroke="#e9a825" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="606" cy="238" r="9" fill="#0c1a33"/>
+
+  <!-- football in throwing hand -->
+  <g transform="rotate(-32 446 168)">
+    <ellipse cx="446" cy="168" rx="60" ry="35" fill="#e2572b"/>
+    <path d="M 446,140 L 446,196" stroke="#f4ead4" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 434,154 L 458,154 M 434,164 L 458,164 M 434,174 L 458,174" stroke="#f4ead4" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 404,148 C 400,158 400,178 404,188 M 488,148 C 492,158 492,178 488,188" fill="none" stroke="#f4ead4" stroke-width="7" stroke-linecap="round"/>
+  </g>
+
+  <!-- motion lines at the pointing hand -->
+  <g fill="none" stroke="#f4ead4" stroke-linecap="round" opacity="0.55">
+    <path d="M 836,368 L 884,344" stroke-width="7"/>
+    <path d="M 846,396 L 900,386" stroke-width="6"/>
+    <path d="M 836,422 L 880,426" stroke-width="5"/>
+  </g>
+
+  <!-- field band at the bottom -->
+  <rect x="0" y="928" width="1000" height="72" fill="#081326"/>
+  <g fill="none" stroke="#f4ead4" stroke-width="5" opacity="0.28">
+    <path d="M 60,936 L 96,1000 M 210,936 L 246,1000 M 360,936 L 396,1000 M 510,936 L 546,1000 M 660,936 L 696,1000 M 810,936 L 846,1000 M 940,936 L 976,1000"/>
+  </g>
+  <rect x="0" y="922" width="1000" height="7" fill="#e9a825" opacity="0.85"/>
+</svg>

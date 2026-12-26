@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="sheen" x1="0.1" y1="0" x2="0.55" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.30"/>
+      <stop offset="0.40" stop-color="#ffffff" stop-opacity="0.02"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.16"/>
+    </linearGradient>
+    <radialGradient id="pool" cx="0.5" cy="0.36" r="0.62">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <filter id="blur2" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="drops" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#2a2118" flood-opacity="0.26"/>
+    </filter>
+    <clipPath id="clip"><path d="M 386,156 C 352,162 300,174 264,190 C 214,246 168,352 142,438 C 164,486 206,506 246,512 C 260,490 278,462 294,432 C 292,570 288,730 286,878 C 356,894 440,898 512,898 C 584,898 668,894 738,878 C 736,730 732,570 730,432 C 746,462 764,490 778,512 C 818,506 860,486 882,438 C 856,352 810,246 760,190 C 724,174 672,162 638,156 Z"/></clipPath>
+  </defs>
+  <defs><path id="b" d="M 386,156 C 352,162 300,174 264,190 C 214,246 168,352 142,438 C 164,486 206,506 246,512 C 260,490 278,462 294,432 C 292,570 288,730 286,878 C 356,894 440,898 512,898 C 584,898 668,894 738,878 C 736,730 732,570 730,432 C 746,462 764,490 778,512 C 818,506 860,486 882,438 C 856,352 810,246 760,190 C 724,174 672,162 638,156 Z"/></defs>
+  <use href="#b" fill="#1f2026" filter="url(#drops)"/>
+  <g clip-path="url(#clip)">
+    <use href="#b" fill="url(#sheen)"/>
+    <use href="#b" fill="url(#pool)"/>
+    <g filter="url(#blur)" fill="none" stroke-linecap="round">
+      <path d="M 300,450 C 318,590 306,730 300,872" stroke="#18191e" stroke-opacity="0.20" stroke-width="34"/>
+      <path d="M 724,450 C 706,590 718,730 724,872" stroke="#18191e" stroke-opacity="0.22" stroke-width="34"/>
+      <path d="M 372,300 C 352,420 336,560 330,860" stroke="#1f2026" stroke-opacity="0.55" stroke-width="26"/>
+      <path d="M 652,300 C 672,420 688,560 694,860" stroke="#18191e" stroke-opacity="0.10" stroke-width="30"/>
+      <path d="M 512,470 C 520,600 516,740 512,880" stroke="#18191e" stroke-opacity="0.07" stroke-width="44"/>
+      <path d="M 430,470 C 424,620 426,750 430,880" stroke="#1f2026" stroke-opacity="0.40" stroke-width="22"/>
+    </g>
+    <g filter="url(#blur2)">
+      <path d="M 294,432 C 320,452 344,470 356,506 C 336,500 306,486 290,462 Z" fill="#18191e" fill-opacity="0.30"/>
+      <path d="M 730,432 C 704,452 680,470 668,506 C 688,500 718,486 734,462 Z" fill="#18191e" fill-opacity="0.32"/>
+      <path d="M 264,196 C 300,236 310,300 304,372 C 292,320 280,252 260,206 Z" fill="#18191e" fill-opacity="0.16"/>
+      <path d="M 760,196 C 724,236 714,300 720,372 C 732,320 744,252 764,206 Z" fill="#18191e" fill-opacity="0.16"/>
+    </g>
+    <path d="M 386,156 C 450,116 574,116 638,156 C 574,250 450,250 386,156 Z" fill="#16161b"/>
+    <path d="M 386,156 C 450,116 574,116 638,156" fill="none" stroke="#18191e" stroke-opacity="0.35" stroke-width="10"/>
+    <path d="M 386,156 C 450,250 574,250 638,156" fill="none" stroke="#1d1e24" stroke-width="30" stroke-linecap="round"/>
+    <path d="M 398,196 C 458,282 566,282 626,196" fill="none" stroke="#17181c" stroke-opacity="0.42" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 386,156 C 450,250 574,250 638,156" fill="none" stroke="#1d1d23" stroke-opacity="0.55" stroke-width="3" transform="translate(0,-10)"/>
+    <g fill="none" stroke="#1a1b20" stroke-opacity="0.50" stroke-width="4" stroke-linecap="round">
+      <path d="M 158,424 C 180,468 214,486 250,490"/>
+      <path d="M 866,424 C 844,468 810,486 774,490"/>
+    </g>
+    <path d="M 290,852 C 360,866 440,870 512,870 C 584,870 664,866 734,852" fill="none" stroke="#1a1b20" stroke-opacity="0.55" stroke-width="4"/>
+    <g fill="none" stroke="#1a1b20" stroke-opacity="0.32" stroke-width="4" stroke-linecap="round">
+      <path d="M 264,190 C 292,208 318,230 336,258"/>
+      <path d="M 760,190 C 732,208 706,230 688,258"/>
+    </g>
+  </g>
+</svg>
