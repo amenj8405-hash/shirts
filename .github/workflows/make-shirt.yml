@@ -1,0 +1,39 @@
+name: Make AI shirt
+
+on:
+  schedule:
+    # Every Wednesday at 16:00 UTC.
+    - cron: "0 16 * * 3"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  make-shirt:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the files
+        uses: actions/checkout@v5
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Pillow
+        run: python -m pip install --quiet pillow
+      - name: Make one new shirt
+        env:
+          # The key can be stored as a repo secret named waveaiapi (or WAVEAIAAPI).
+          WAVESPEED_API_KEY: ${{ secrets.waveaiapi || secrets.WAVEAIAAPI || secrets.WAVESPEED_API_KEY }}
+        run: python bot/make_shirt.py
+      - name: Save the shirt and the shirt list
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images shirts.json bot/shirt_prompts.json
+          if git diff --cached --quiet; then
+            echo "No changes to save."
+          else
+            git commit -m "Add a new AI shirt"
+            git push
+          fi
