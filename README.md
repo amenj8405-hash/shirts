@@ -1,33 +1,40 @@
-# AI Shirt Shop
+# Dreamframe Tees
 
-A second shop website for selling T-shirts with original AI-made designs, or
-the buyer's own picture. It is a separate site from the AI Art Shop
-(`dreamframe.isroot.in`).
+A shop website for selling T-shirts with original designs, or the buyer's own
+picture. It is a separate site from the AI Art Shop (`dreamframe.isroot.in`).
 
+- Brand: **Dreamframe Tees** — "Original art you can wear."
 - Live site: https://amenj8405-hash.github.io/shirts/
 - Repo: https://github.com/amenj8405-hash/shirts
 
-## Prices
+## Prices and shipping
 
 Each shirt costs $14.99, in sizes S, M, L, XL and XXL.
+US shipping is $4.99 for the first shirt and $2.40 for each extra shirt.
+The shop ships inside the United States only.
 
 To change the price, edit `shirts.json` (the cards), `price` in
 `bot/shirt_prompts.json`, `DEFAULT_PRICE` in `bot/make_shirt.py`, and the
 price text in `index.html`, `order.js` (PRICE) and `support.js`.
 
+To change shipping, edit `SHIP_FIRST` and `SHIP_EXTRA` in `order.js`, and the
+shipping text in `index.html` and `support.js`.
+
 ## Files
 
 - `index.html` is the page. It has these sections: hero, Designs (`#designs`),
-  Make your shirt (`#make`), How it works (`#how`), Contact (`#contact`), and
-  the support chat.
+  Make your shirt (`#make`), How it works (`#how`), Shipping and returns
+  (`#shipping`), Contact (`#contact`), and the support chat.
 - `shirts.json` is the list of designs for sale. `shirts.js` builds the design
   cards from this file.
 - `images/` holds the shirt mockup pictures. `images/shirts/` holds the shirt
   design files made by the bot.
+- `favicon.svg` is the small shop icon in the browser tab.
 - `order.js` runs the Make your shirt form. The buyer picks a shop design or
-  "My own picture", picks a size, a number and a payment method (card or Cash
-  App), and the button opens their email app with the order ready to send to
-  amenj8405@gmail.com.
+  "My own picture", a size, a number, a payment method (card or Cash App), and
+  their US shipping address. The button opens their email app with the order
+  ready to send to amenj8405@gmail.com. The email has the order, the shipping
+  cost, the address, and the payment method.
 - `support.js` is the support chat helper. It uses the free Pollinations text
   API and has set answers when the API is busy. It also has the "Email the
   owner" button when a visitor asks for a person.
@@ -36,27 +43,79 @@ price text in `index.html`, `order.js` (PRICE) and `support.js`.
   it to the top of `shirts.json`.
 - `.github/workflows/make-shirt.yml` runs the shirt bot every Wednesday, and
   also when you start it by hand.
-- `styles.css` is the page style (same look as the art shop).
+- `styles.css` is the page style.
 
 ## How a shirt order works
 
 1. The buyer picks a design from the shop, or picks "My own picture" and
    attaches the picture file to the email.
-2. The buyer pays $14.99 for each shirt at https://cash.app/$amenjohnson13
+2. The buyer fills in the Make your shirt form: size, number of shirts,
+   payment method, and US shipping address. The form sends the order by email.
+3. The buyer pays $14.99 for each shirt at https://cash.app/$amenjohnson13
    with a debit card, a credit card (Visa, Mastercard, American Express,
-   Discover), or Cash App.
-3. The buyer emails the receipt to amenj8405@gmail.com with the picture, size
-   and shipping address.
-4. The owner prints the shirt and ships it to the buyer.
+   Discover), or Cash App, and emails the receipt.
+4. You place the order with a print partner (see the next section). They print
+   the shirt and ship it to the address in the order.
+5. Send the tracking number to the buyer when the print partner ships.
 
-GitHub Pages has no server, so the form cannot upload files by itself. The
-buyer attaches the picture to the email. The owner gets the design file from
-`images/shirts/` (for shop designs) or from the buyer's email (for own
-pictures).
+The email from the form has everything the print partner needs: design, size,
+shipping address, and payment status.
 
-To get shirts printed and shipped for you, use a print-on-demand shop. Printify
-and Printful are common choices. Both need a free account from you. Upload the
-design file, set your price, and they print and ship each order.
+## Print and ship online (print on demand)
+
+The shop does not keep shirts in stock. A print-on-demand partner prints each
+shirt after it is ordered and ships it to the buyer. Here are two ways to do
+it.
+
+### Option 1: Fourthwall (recommended)
+
+Fourthwall is a free online shop. It takes card payments, PayPal, Apple Pay
+and Google Pay, prints and ships shirts, and emails the tracking number. It
+can also sell the AI art downloads as digital products.
+
+1. Make a free account at https://fourthwall.com. There is no monthly fee.
+2. Set your shop name to **Dreamframe Tees**. Connect your bank account for
+   payouts in Settings.
+3. Add each shirt as a product: choose a T-shirt (for example Gildan
+   Softstyle), upload the design file from `images/shirts/` (or the starter
+   picture `images/shirt-placeholder-N.svg`), turn on sizes S to XXL, set the
+   price to $14.99, and publish.
+4. Check shipping in your shop settings. Fourthwall adds shipping at checkout.
+   Make sure it matches $4.99 for the first shirt and $2.40 for each extra
+   shirt, or raise the shirt price and turn on free shipping.
+5. Send the owner your Fourthwall shop link. Then the buttons on this site can
+   point to the Fourthwall product pages.
+6. When a buyer orders on Fourthwall, Fourthwall prints, ships, and emails the
+   tracking number. You do not ship anything yourself.
+
+Fees: Fourthwall has no monthly fee. For a shirt, they take the base cost
+(from about $9.50) and card processing (2.9% + $0.30 for US cards). Digital
+products cost 5% on the free plan. Fourthwall handles sales tax.
+
+At $14.99 a shirt: $14.99 - $9.50 base - $0.73 processing = about $4.76
+before shipping. Check the current base cost in the Fourthwall catalog before
+you set the price.
+
+### Option 2: Printify (keep the email and Cash App flow)
+
+Printify is free. You pay for the shirt and shipping only when you place an
+order.
+
+1. Make a free account at https://printify.com.
+2. Make a product: pick a T-shirt (the Gildan 64000 Softstyle or Gildan 5000
+   Heavy Cotton are cheap), upload the design file, and pick a US print
+   provider.
+3. Set the retail price to $14.99.
+4. When a buyer pays, create a manual order in Printify. Copy the name,
+   shipping address, design, and size from the order email, and place the
+   order. Printify charges your card for the base cost and shipping (about
+   $12 to $15 for one shirt).
+5. Printify prints and ships the shirt to the buyer. Send the buyer the
+   tracking number.
+
+The Printify API is free to use: https://printify.com/printify-api. It can
+place orders from a script with a Printify token in GitHub repo secrets. Ask
+the assistant if you want that.
 
 ## Your own picture: safety rules
 
@@ -66,29 +125,6 @@ design file, set your price, and they print and ship each order.
   print a logo, a brand, a famous character, a real person's photo, hate,
   violence, drugs, or sexual content. Refund the buyer and explain why.
 - If a picture looks like a copy of something famous, do not print it.
-
-## Turn on card payments
-
-Card payments need a Cash App for Business account. A personal Cash App account
-can only receive money from other Cash App accounts. To turn on cards for the
-same link:
-
-1. Open the Cash App app. Tap the profile icon (top right), then **Create a
-   business account**. Follow the steps to verify your identity and business.
-2. Move the `$amenjohnson13` cashtag to the business account when Cash App
-   asks. If you pick a new cashtag instead, send it to me and I will update
-   the links on both sites, `shirts.json`, `order.js`, and the bots.
-3. Test it: open https://cash.app/$amenjohnson13 in a private browser window.
-   When you see the card form (debit or credit card), cards are on. A green
-   business badge shows in the app.
-
-Cash App takes a fee from each business payment: 2.6% + $0.15 on payments
-from a Cash App account. Other card fees are shown in the app. Cash App does
-not support every business type (for example partnerships and large
-corporations); see https://cash.app/help/us/en-US/6546.
-
-If you would rather use another card service, Stripe Payment Links need a
-Stripe account. Send me the links and I will add them to the order form.
 
 ## Shirt safety rules (keep the shop from getting banned)
 
@@ -120,12 +156,35 @@ people. The blocked word list is `BLOCKED_RE` in `bot/make_shirt.py`.
    https://wavespeed.ai/accesskey.
 2. In this repo, open Settings > Secrets and variables > Actions, then click
    **New repository secret**. Name it `WAVESPEED_API_KEY` and paste the key.
-3. Open the Actions tab, click **Make AI shirt**, then click **Run workflow**.
+3. Open the Actions tab, click **Make a shirt design**, then click **Run workflow**.
 4. When the run is green, the new shirt shows on the site.
 
 The bot uses the image model `wavespeed-ai/z-image/turbo`. It turns the design
 into a shirt mockup with Pillow (the workflow installs it). Each run makes one
 shirt. Change the prompts in `bot/shirt_prompts.json`.
+
+## Turn on card payments
+
+Card payments need a Cash App for Business account. A personal Cash App account
+can only receive money from other Cash App accounts. To turn on cards for the
+same link:
+
+1. Open the Cash App app. Tap the profile icon (top right), then **Create a
+   business account**. Follow the steps to verify your identity and business.
+2. Move the `$amenjohnson13` cashtag to the business account when Cash App
+   asks. If you pick a new cashtag instead, send it to the assistant and the
+   links on both sites, `shirts.json`, `order.js`, and the bots get updated.
+3. Test it: open https://cash.app/$amenjohnson13 in a private browser window.
+   When you see the card form (debit or credit card), cards are on. A green
+   business badge shows in the app.
+
+Cash App takes a fee from each business payment: 2.6% + $0.15 on payments
+from a Cash App account. Other card fees are shown in the app. Cash App does
+not support every business type (for example partnerships and large
+corporations); see https://cash.app/help/us/en-US/6546.
+
+If you use Fourthwall, Fourthwall takes the card payments instead, so you do
+not need Cash App for Business for the shirt shop.
 
 ## Pages settings
 
