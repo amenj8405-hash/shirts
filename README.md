@@ -13,6 +13,10 @@ Each shirt costs $14.99, in sizes S, M, L, XL and XXL.
 US shipping is $4.99 for the first shirt and $2.40 for each extra shirt.
 The shop ships inside the United States only.
 
+The price is fair: the print base cost is about $9.50, and card fees are about
+$0.73, so the owner keeps about $4.76 per shirt before payment for time. The
+buyer also pays the shipping cost.
+
 To change the price, edit `shirts.json` (the cards), `price` in
 `bot/shirt_prompts.json`, `DEFAULT_PRICE` in `bot/make_shirt.py`, and the
 price text in `index.html`, `order.js` (PRICE) and `support.js`.
@@ -136,7 +140,7 @@ you add prompts:
 
 - No brand names or logos (Nike, Disney, Coca-Cola, teams, car makes, and so on).
 - No real people (celebrities, athletes, politicians, singers).
-- No copyrighted characters or franchises (Mickey Mouse, Pokémon, Sonic,
+- No copyrighted characters or franchises (Mickey Mouse, Pokemon, Sonic,
   Star Wars, Bluey, SpongeBob, and so on).
 - No hate, violence, weapons, drugs, sexual content, or shock images.
 - No copied art. Every prompt must ask for something new that we made.
@@ -185,6 +189,13 @@ corporations); see https://cash.app/help/us/en-US/6546.
 
 If you use Fourthwall, Fourthwall takes the card payments instead, so you do
 not need Cash App for Business for the shirt shop.
+
+## Security
+
+See [SECURITY.md](SECURITY.md) for what protects the site and the steps the owner
+must take (2FA, secret keys, key rotation). If you add a chat widget such as
+Tawk.to or a shop embed, update the Content Security Policy in `index.html`, or
+the widget will be blocked.
 
 ## Pages settings
 

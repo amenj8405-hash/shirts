@@ -41,6 +41,25 @@ DEFAULT_DESCRIPTION = (
     "Original AI design printed on the front of a cotton T-shirt. Sizes S to XXL."
 )
 ALLOWED_EXT = {".jpg", ".jpeg", ".png", ".webp"}
+MAX_DOWNLOAD_BYTES = 25 * 1024 * 1024
+
+
+def is_https_url(url):
+    try:
+        parsed = urllib.parse.urlparse(url)
+    except ValueError:
+        return False
+    return parsed.scheme == "https" and bool(parsed.netloc)
+
+
+def check_inside(path, folder):
+    """Refuse to write a file outside the folder it belongs to."""
+    path = Path(path).resolve()
+    folder = Path(folder).resolve()
+    if folder not in path.parents:
+        raise RuntimeError("Refusing to write a file outside %s" % folder.name)
+    return path
+
 
 # Always added to the prompt. Keeps designs original and easy to print.
 SAFE_SUFFIX = (
@@ -92,6 +111,8 @@ def check_safe(text):
 
 
 def request_json(url, api_key, payload=None, timeout=60):
+    if not is_https_url(url):
+        raise RuntimeError("Refused an API URL that is not HTTPS")
     headers = {"Authorization": "Bearer " + api_key}
     data = None
     if payload is not None:
@@ -116,9 +137,11 @@ def generate_image_url(prompt, api_key):
     if not task_id:
         raise RuntimeError("No task id in reply: " + json.dumps(submit)[:500])
 
-    result_url = task.get("urls", {}).get("get") or (
-        API_BASE + "/predictions/" + str(task_id) + "/result"
-    )
+    # Only follow a result URL from the API host. This keeps the key from
+    # being sent to any other host.
+    result_url = task.get("urls", {}).get("get")
+    if not isinstance(result_url, str) or not result_url.startswith(API_BASE + "/"):
+        result_url = API_BASE + "/predictions/" + urllib.parse.quote(str(task_id), safe="") + "/result"
 
     delay = 2
     for _ in range(60):
@@ -130,7 +153,10 @@ def generate_image_url(prompt, api_key):
             outputs = data.get("outputs") or []
             if not outputs:
                 raise RuntimeError("Task completed but has no output URL")
-            return outputs[0]
+            output = outputs[0]
+            if not isinstance(output, str) or not is_https_url(output):
+                raise RuntimeError("Task returned an output URL that is not HTTPS")
+            return output
         if status in ("failed", "cancelled", "timeout", "deleted"):
             raise RuntimeError(
                 "Task %s ended with status %s: %s"
@@ -141,9 +167,13 @@ def generate_image_url(prompt, api_key):
 
 
 def download(url, dest, timeout=120):
+    if not is_https_url(url):
+        raise RuntimeError("Refused to download from a URL that is not HTTPS")
     req = urllib.request.Request(url, headers={"User-Agent": "ai-art-shop-bot"})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
-        data = resp.read()
+        data = resp.read(MAX_DOWNLOAD_BYTES + 1)
+    if len(data) > MAX_DOWNLOAD_BYTES:
+        raise RuntimeError("Downloaded design is too big")
     if not data:
         raise RuntimeError("Downloaded design is empty")
     dest.write_bytes(data)
@@ -241,12 +271,12 @@ def main():
     IMAGES_DIR.mkdir(parents=True, exist_ok=True)
 
     design_name = "%s-%s%s" % (slug, stamp, pick_ext(image_url))
-    design_path = DESIGNS_DIR / design_name
+    design_path = check_inside(DESIGNS_DIR / design_name, DESIGNS_DIR)
     size = download(image_url, design_path)
     print("Saved %s (%d bytes)" % (design_path.relative_to(ROOT), size))
 
     card_name = "shirt-%s-%s.jpg" % (slug, stamp)
-    card_path = IMAGES_DIR / card_name
+    card_path = check_inside(IMAGES_DIR / card_name, IMAGES_DIR)
     if make_mockup(design_path, card_path):
         image = "images/" + card_name
     else:
