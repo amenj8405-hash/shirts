@@ -1,6 +1,6 @@
 # Dreamframe Tees
 
-A shop website for selling T-shirts with original designs, or the buyer's own
+A shop website for selling T-shirts with classic art and original designs, or the buyer's own
 picture. It is a separate site from the AI Art Shop (`dreamframe.isroot.in`).
 
 - Brand: **Dreamframe Tees** — "Original art you can wear."
@@ -19,6 +19,45 @@ price text in `index.html`, `order.js` (PRICE) and `support.js`.
 
 To change shipping, edit `SHIP_FIRST` and `SHIP_EXTRA` in `order.js`, and the
 shipping text in `index.html` and `support.js`.
+
+## Designs
+
+The shop sells eight designs. Six are famous paintings that are in the public
+domain (free for anyone to use), and two are original football poster designs
+made for Dreamframe Tees:
+
+| Design | Art and artist | Year | Tee colour | Print file |
+| --- | --- | --- | --- | --- |
+| Mona Lisa Tee | Mona Lisa, Leonardo da Vinci | about 1503 to 1519 | cream | Wikimedia Commons |
+| The Great Wave Tee | The Great Wave off Kanagawa, Katsushika Hokusai | 1831 | navy | Wikimedia Commons |
+| Starry Night Tee | The Starry Night, Vincent van Gogh | 1889 | sand | Wikimedia Commons |
+| Girl with a Pearl Earring Tee | Girl with a Pearl Earring, Johannes Vermeer | about 1665 | black | Wikimedia Commons |
+| The Scream Tee | The Scream, Edvard Munch | 1893 | heather grey | Wikimedia Commons |
+| The Kiss Tee | The Kiss, Gustav Klimt | 1907 to 1908 | black | Wikimedia Commons |
+| Gridiron Legends Tee | Original art: a football player throwing a pass | 2026 | white | `images/designs/gridiron-legends.svg` |
+| Golden Goal Tee | Original art: a football player scoring a bicycle kick | 2026 | sand | `images/designs/golden-goal.svg` |
+
+Each painting is marked "Public domain" on Wikimedia Commons: the artist died
+more than 70 years ago, and the file is a faithful copy of a flat painting.
+The `design` link in `shirts.json` for each painting goes to its Commons page.
+Download the high-resolution file from that page for printing. For the two
+football designs, the vector file in `images/designs/` is the print file.
+
+Why these are safe to sell: public domain art has no copyright. The football
+designs are our own art, with no real player, no team name, and no team logo.
+Do not add modern paintings, photos of real football players, team logos, or
+brand names: those are protected by copyright, trademark, or personality
+rights.
+
+How the card pictures work: the site does not store a photo of each shirt.
+`shirts.js` builds each card in the browser. It puts a tee picture from
+`images/` (`tee-cream.svg`, `tee-navy.svg`, `tee-sand.svg`, `tee-black.svg`,
+`tee-heather.svg` or `tee-white.svg`) behind the artwork from the `image` link
+in `shirts.json`. The paintings load from `upload.wikimedia.org`, so the
+Content Security Policy in `index.html` allows `https://upload.wikimedia.org`
+in `img-src`. If a picture fails to load, the card shows
+`images/shirt-placeholder-1.svg`. To add a design, add an entry to `shirts.json`
+with `tee`, `width`, `height`, `image`, and `design`.
 
 ## Launch offer (first 3 months)
 
@@ -46,9 +85,12 @@ in `index.html`, `order.js` and `support.js`.
   Make your shirt (`#make`), How it works (`#how`), Shipping and returns
   (`#shipping`), Contact (`#contact`), and the support chat.
 - `shirts.json` is the list of designs for sale. `shirts.js` builds the design
-  cards from this file.
-- `images/` holds the shirt mockup pictures. `images/shirts/` holds the shirt
-  design files made by the bot.
+  cards from this file. Each entry has `tee` (tee colour), `width` and `height`
+  (art size, to pick the print shape), `image` (the artwork), and `design` (the
+  print file or the Commons page).
+- `images/` holds the tee pictures (`tee-*.svg`) and the fallback picture
+  (`shirt-placeholder-1.svg`). `images/designs/` holds the two original
+  football designs. `images/shirts/` holds designs made by the shirt bot.
 - `favicon.svg` is the small shop icon in the browser tab.
 - `order.js` runs the Make your shirt form. The buyer picks a shop design or
   "My own picture", a size, a number, a payment method (card or Cash App), and
@@ -59,8 +101,8 @@ in `index.html`, `order.js` and `support.js`.
   API and has set answers when the API is busy. It also has the "Email the
   owner" button when a visitor asks for a person.
 - `bot/shirt_prompts.json` holds the prompts for the shirt bot.
-- `bot/make_shirt.py` makes one design, puts it on a shirt picture, and adds
-  it to the top of `shirts.json`.
+- `bot/make_shirt.py` makes one original design and adds it to the top of
+  `shirts.json`. The site puts the design on a tee picture by itself.
 - `.github/workflows/make-shirt.yml` runs the shirt bot every Wednesday, and
   also when you start it by hand.
 - `styles.css` is the page style. `offer.css` holds the launch offer banner and
@@ -98,9 +140,10 @@ can also sell the AI art downloads as digital products.
 2. Set your shop name to **Dreamframe Tees**. Connect your bank account for
    payouts in Settings.
 3. Add each shirt as a product: choose a T-shirt (for example Gildan
-   Softstyle), upload the design file from `images/shirts/` (or the starter
-   picture `images/shirt-placeholder-N.svg`), turn on sizes S to XXL, set the
-   price to $14.99, and publish.
+   Softstyle). For a painting, download the high-resolution file from its
+   Commons page (the `design` link in `shirts.json`). For a football design,
+   use the file in `images/designs/` (or `images/shirts/` for bot designs).
+   Turn on sizes S to XXL, set the price to $14.99, and publish.
 4. Check shipping in your shop settings. Fourthwall adds shipping at checkout.
    Make sure it matches $4.99 for the first shirt and $2.40 for each extra
    shirt, or raise the shirt price and turn on free shipping.
@@ -161,11 +204,13 @@ you add prompts:
   Star Wars, Bluey, SpongeBob, and so on).
 - No hate, violence, weapons, drugs, sexual content, or shock images.
 - No copied art. Every prompt must ask for something new that we made.
+- Classic paintings are fine only if they are public domain (the artist died
+  more than 70 years ago, and the file is not a modern museum photo). Check the
+  license on the Commons page first. No modern art.
 
-We make our own cartoon characters instead: Milo the Fox, Nori the Dino, Sunny
-the Cloud, Bubbles the Axolotl and Cosmo the Owl. These are original characters
-from our prompts. Every prompt asks for a new original character and says "no
-resemblance to any existing famous character".
+The two football designs are our own vector art. The shirt bot makes original
+art too: the prompts ask for generic players with plain unmarked uniforms, and
+say "no real people" and "no resemblance to any existing player or team".
 
 The bot also adds a rule to every prompt: original artwork, flat vector shirt
 graphic, plain white background, no text, no logos, no brand names, no real
@@ -180,9 +225,10 @@ people. The blocked word list is `BLOCKED_RE` in `bot/make_shirt.py`.
 3. Open the Actions tab, click **Make a shirt design**, then click **Run workflow**.
 4. When the run is green, the new shirt shows on the site.
 
-The bot uses the image model `wavespeed-ai/z-image/turbo`. It turns the design
-into a shirt mockup with Pillow (the workflow installs it). Each run makes one
-shirt. Change the prompts in `bot/shirt_prompts.json`.
+The bot uses the image model `wavespeed-ai/z-image/turbo`. It saves the artwork
+and adds it to `shirts.json` with a tee colour (the `tee` field in the prompt
+entry; the site puts the design on the tee picture by itself). Each run makes
+one shirt. Change the prompts in `bot/shirt_prompts.json`.
 
 ## Turn on card payments
 

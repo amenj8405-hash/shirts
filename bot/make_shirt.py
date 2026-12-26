@@ -9,10 +9,10 @@ What one run does:
 2. Checks the prompt against the safety list (no brands, no real people, ...).
 3. Asks WaveSpeedAI to make the design picture.
 4. Saves the design in images/shirts/.
-5. Puts the design on a shirt mockup picture (needs Pillow).
-6. Adds a new shirt at the top of shirts.json.
+5. Adds a new shirt at the top of shirts.json.
 
-The website reads shirts.json, so the new shirt shows up by itself.
+The website reads shirts.json and puts the design on a tee picture by itself,
+so the new shirt shows up on the site with no extra step.
 """
 
 import json
@@ -191,53 +191,6 @@ def pick_ext(url):
     return ext if ext in ALLOWED_EXT else ".png"
 
 
-# Shirt shape on the mockup picture (1024 x 1024 base size).
-TEE_BG = "#eceef3"
-TEE_FILL = "#ffffff"
-TEE_LINE = "#d2d7e1"
-TEE_POINTS = [
-    (384, 180), (240, 215), (160, 405), (250, 462), (302, 395),
-    (302, 842), (722, 842), (722, 395), (774, 462), (864, 405),
-    (784, 215), (640, 180),
-]
-
-
-def make_mockup(design_path, out_path, size=1024):
-    """Put the design on a plain shirt picture. Returns True on success."""
-    try:
-        from PIL import Image, ImageChops, ImageDraw, ImageOps
-    except ImportError:
-        print("Pillow is not installed. The card will show the design alone.")
-        return False
-
-    scale = size / 1024.0
-    pts = [(x * scale, y * scale) for x, y in TEE_POINTS]
-    canvas = Image.new("RGB", (size, size), TEE_BG)
-    draw = ImageDraw.Draw(canvas)
-    line_w = max(2, int(8 * scale))
-
-    draw.polygon(pts, fill=TEE_FILL)
-    draw.line(pts + [pts[0]], fill=TEE_LINE, width=line_w, joint="curve")
-
-    # Collar opening
-    neck = [390 * scale, 128 * scale, 634 * scale, 252 * scale]
-    draw.ellipse(neck, fill=TEE_BG)
-    draw.arc(neck, start=0, end=180, fill=TEE_LINE, width=line_w)
-
-    # Print area on the chest. Multiply blend lets the shirt show through white.
-    box = (
-        int(312 * scale), int(372 * scale), int(712 * scale), int(772 * scale)
-    )
-    width, height = box[2] - box[0], box[3] - box[1]
-    with Image.open(design_path) as raw:
-        design = ImageOps.fit(raw.convert("RGB"), (width, height), Image.LANCZOS)
-    region = canvas.crop(box)
-    canvas.paste(ImageChops.multiply(region, design), box)
-
-    canvas.save(out_path, "JPEG", quality=88, optimize=True)
-    return out_path.exists() and out_path.stat().st_size > 0
-
-
 def main():
     api_key = os.environ.get("WAVESPEED_API_KEY", "").strip()
     if not api_key:
@@ -275,20 +228,16 @@ def main():
     size = download(image_url, design_path)
     print("Saved %s (%d bytes)" % (design_path.relative_to(ROOT), size))
 
-    card_name = "shirt-%s-%s.jpg" % (slug, stamp)
-    card_path = check_inside(IMAGES_DIR / card_name, IMAGES_DIR)
-    if make_mockup(design_path, card_path):
-        image = "images/" + card_name
-    else:
-        image = "images/shirts/" + design_name
-
     product = {
         "id": "%s-%s" % (slug, stamp),
         "type": "shirt",
         "title": item["title"],
         "description": item.get("description", DEFAULT_DESCRIPTION),
         "price": item.get("price", DEFAULT_PRICE),
-        "image": image,
+        "tee": item.get("tee", "cream"),
+        "width": 1024,
+        "height": 1024,
+        "image": "images/shirts/" + design_name,
         "design": "images/shirts/" + design_name,
         "buy": item.get("buy", os.environ.get("BUY_URL", DEFAULT_BUY)),
     }

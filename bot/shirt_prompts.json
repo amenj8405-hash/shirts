@@ -1,80 +1,72 @@
 [
   {
-    "title": "Retro Sun Tee",
-    "description": "Retro striped sunset over ocean waves. Printed on the front of a cotton tee.",
+    "title": "Hoop Dreams Tee",
+    "description": "Original retro poster art of a basketball player rising for a dunk. No team, no real player. Printed on the front of a cream cotton tee.",
     "price": "$14.99",
-    "prompt": "Retro striped sun setting over layered ocean waves, warm orange, coral, cream and deep teal palette, bold clean flat vector illustration, centered composition, printable t-shirt graphic on a plain white background, no text, no letters, no logos, no watermark"
+    "tee": "cream",
+    "prompt": "Original retro sports poster illustration of a generic basketball player jumping up to dunk a plain basketball, plain unmarked uniform with no logos and no numbers, bold flat shapes, navy blue, burnt orange, mustard gold and cream palette, halftone texture, centered composition, printable t-shirt graphic, no text, no letters, no words, no logos, no brand names, no real people, no resemblance to any existing player or team, no watermark"
   },
   {
-    "title": "Milo the Fox Tee",
-    "description": "Milo, our own cartoon fox in a green scarf. Printed on the front of a cotton tee.",
+    "title": "Home Run Tee",
+    "description": "Original retro poster art of a baseball batter in mid swing. No team, no real player. Printed on the front of a navy cotton tee.",
     "price": "$14.99",
-    "prompt": "Original cartoon character: a friendly orange fox with a bushy tail wearing a green scarf and waving, bold clean flat vector illustration with thick outlines, cheerful colors, centered composition, printable t-shirt graphic on a plain white background, no text, no letters, no logos, no resemblance to any existing famous character, no watermark"
+    "tee": "navy",
+    "prompt": "Original retro sports poster illustration of a generic baseball batter swinging a bat at a plain white ball, plain unmarked uniform with no logos, bold flat shapes, navy, coral red, cream and gold palette, halftone texture, centered composition, printable t-shirt graphic, no text, no letters, no words, no logos, no brand names, no real people, no resemblance to any existing player or team, no watermark"
   },
   {
-    "title": "Nori the Dino Tee",
-    "description": "Nori, our own cartoon dinosaur in a party hat. Printed on the front of a cotton tee.",
+    "title": "Ace Serve Tee",
+    "description": "Original retro poster art of a tennis player serving. No team, no real player. Printed on the front of a sand cotton tee.",
     "price": "$14.99",
-    "prompt": "Original cartoon character: a cute round green dinosaur wearing a pink party hat, big friendly eyes and a small smile, bold clean flat vector illustration with thick outlines, cheerful colors, centered composition, printable t-shirt graphic on a plain white background, no text, no letters, no logos, no resemblance to any existing famous character, no watermark"
+    "tee": "sand",
+    "prompt": "Original retro sports poster illustration of a generic tennis player reaching up to serve a plain yellow tennis ball, plain unmarked sports clothes with no logos, bold flat shapes, forest green, mustard yellow, cream and terracotta palette, halftone texture, centered composition, printable t-shirt graphic, no text, no letters, no words, no logos, no brand names, no real people, no resemblance to any existing player, no watermark"
   },
   {
-    "title": "Sunny the Cloud Tee",
-    "description": "Sunny, our own smiling cartoon cloud with little stars. Printed on the front of a cotton tee.",
+    "title": "Track Star Tee",
+    "description": "Original retro poster art of a sprinter in full stride. No team, no real athlete. Printed on the front of a black cotton tee.",
     "price": "$14.99",
-    "prompt": "Original cartoon character: a smiling fluffy cloud with rosy cheeks and tiny yellow stars around it, soft blue and cream colors, bold clean flat vector illustration with thick outlines, centered composition, printable t-shirt graphic on a plain white background, no text, no letters, no logos, no resemblance to any existing famous character, no watermark"
+    "tee": "black",
+    "prompt": "Original retro sports poster illustration of a generic sprinter running at full speed on a curved track, plain unmarked sportswear with no logos, bold flat shapes, electric teal, gold, coral and cream palette, speed lines, centered composition, printable t-shirt graphic, no text, no letters, no words, no logos, no brand names, no real people, no resemblance to any existing athlete, no watermark"
   },
   {
-    "title": "Bubbles the Axolotl Tee",
-    "description": "Bubbles, our own cute cartoon axolotl with bubbles. Printed on the front of a cotton tee.",
+    "title": "Skate Night Tee",
+    "description": "Original retro poster art of a skateboarder in mid air. Printed on the front of a heather grey cotton tee.",
     "price": "$14.99",
-    "prompt": "Original cartoon character: a cute chubby pink axolotl with feathery gills waving, surrounded by small water bubbles, soft pink and aqua colors, bold clean flat vector illustration with thick outlines, centered composition, printable t-shirt graphic on a plain white background, no text, no letters, no logos, no resemblance to any existing famous character, no watermark"
+    "tee": "heather",
+    "prompt": "Original retro poster illustration of a generic skateboarder doing a trick high in the air above a skate bowl, plain clothes and plain board with no logos or graphics, bold flat shapes, deep indigo, hot coral, mint and cream palette, a large pale moon behind, centered composition, printable t-shirt graphic, no text, no letters, no words, no logos, no brand names, no real people, no watermark"
   },
   {
-    "title": "Cosmo the Owl Tee",
-    "description": "Cosmo, our own round cartoon owl with big glasses. Printed on the front of a cotton tee.",
+    "title": "Knockout Tee",
+    "description": "Original retro poster art of a boxer with gloves raised. No real fighter. Printed on the front of a black cotton tee.",
     "price": "$14.99",
-    "prompt": "Original cartoon character: a round brown owl wearing big round glasses, perched on a small branch, warm brown and mustard colors, bold clean flat vector illustration with thick outlines, centered composition, printable t-shirt graphic on a plain white background, no text, no letters, no logos, no resemblance to any existing famous character, no watermark"
+    "tee": "black",
+    "prompt": "Original retro sports poster illustration of a generic boxer standing tall with boxing gloves raised, plain unmarked shorts and gloves with no logos, bold flat shapes, crimson red, gold, cream and charcoal palette, ring ropes and spotlight rays behind, centered composition, printable t-shirt graphic, no text, no letters, no words, no logos, no brand names, no real people, no resemblance to any existing fighter, no watermark"
   },
   {
-    "title": "Space Cat Tee",
-    "description": "A cat in a space helmet with stars. Printed on the front of a cotton tee.",
+    "title": "Big Wave Surfer Tee",
+    "description": "Original retro poster art of a surfer riding a big wave. Printed on the front of a navy cotton tee.",
     "price": "$14.99",
-    "prompt": "Cat face inside a round astronaut space helmet with stars reflected in the visor, deep navy, violet and warm orange palette, bold clean flat vector illustration, centered composition, printable t-shirt graphic on a plain white background, no text, no letters, no logos, no watermark"
+    "tee": "navy",
+    "prompt": "Original retro surf poster illustration of a generic surfer carving across the face of a huge curling ocean wave, plain board with no logos, bold flat shapes, deep navy, turquoise, coral and cream palette, spray shapes and a small sun, centered composition, printable t-shirt graphic, no text, no letters, no words, no logos, no brand names, no real people, no watermark"
   },
   {
-    "title": "Garden Robot Tee",
-    "description": "A cute round robot holding wildflowers. Printed on the front of a cotton tee.",
+    "title": "Mountain Trail Tee",
+    "description": "Original retro poster art of a trail runner on a mountain ridge. Printed on the front of a sand cotton tee.",
     "price": "$14.99",
-    "prompt": "Cute friendly round robot holding a small bouquet of wildflowers, soft teal, mustard yellow and pink palette, bold clean flat vector illustration, centered composition, printable t-shirt graphic on a plain white background, no text, no letters, no logos, no watermark"
+    "tee": "sand",
+    "prompt": "Original retro outdoor poster illustration of a generic trail runner in mid stride on a rocky mountain ridge at sunrise, plain unmarked clothes with no logos, bold flat shapes, forest green, burnt orange, gold and cream palette, layered mountain peaks behind, centered composition, printable t-shirt graphic, no text, no letters, no words, no logos, no brand names, no real people, no watermark"
   },
   {
-    "title": "Mountain Badge Tee",
-    "description": "Circle badge with pine forest, mountains and a rising sun. Printed on the front of a cotton tee.",
+    "title": "Night Owl Tee",
+    "description": "Our own cartoon owl with a small lantern under the stars. Printed on the front of a heather grey cotton tee.",
     "price": "$14.99",
-    "prompt": "Circular outdoor badge emblem with layered pine-covered mountains, a rising sun and tiny evergreen trees, forest green, navy blue and cream palette, bold clean flat vector illustration, centered composition, printable t-shirt graphic on a plain white background, no text, no letters, no logos, no watermark"
+    "tee": "heather",
+    "prompt": "Original cartoon illustration of a round friendly owl perched on a branch holding a tiny glowing lantern, crescent moon and small stars around it, bold clean flat vector style with thick outlines, midnight blue, warm gold, cream and soft teal palette, centered composition, printable t-shirt graphic, no text, no letters, no words, no logos, no resemblance to any existing famous character, no watermark"
   },
   {
-    "title": "Neon Wave Tee",
-    "description": "Glowing neon wave and a crescent moon on a dark circle. Printed on the front of a cotton tee.",
+    "title": "Star Gazer Tee",
+    "description": "Original vintage-style art of a stargazer with a telescope under a full sky of stars. Printed on the front of a cream cotton tee.",
     "price": "$14.99",
-    "prompt": "Bold neon ocean wave curling under a crescent moon inside a dark navy circle, glowing purple, cyan and magenta colors, clean flat vector illustration, centered composition, printable t-shirt graphic on a plain white background, no text, no letters, no logos, no watermark"
-  },
-  {
-    "title": "Desert Moon Tee",
-    "description": "Desert dunes, a cactus and a big moon. Printed on the front of a cotton tee.",
-    "price": "$14.99",
-    "prompt": "Minimal desert scene with smooth sand dunes, one saguaro cactus and a large pale moon, terracotta, sand and dusty blue palette, bold clean flat vector illustration, centered composition, printable t-shirt graphic on a plain white background, no text, no letters, no logos, no watermark"
-  },
-  {
-    "title": "Deep Bloom Tee",
-    "description": "One bold tropical flower with leaves. Printed on the front of a cotton tee.",
-    "price": "$14.99",
-    "prompt": "Single bold tropical flower in full bloom with large leaves, vivid magenta and orange petals with dark green foliage, bold clean flat vector illustration, centered composition, printable t-shirt graphic on a plain white background, no text, no letters, no logos, no watermark"
-  },
-  {
-    "title": "Night Ride Tee",
-    "description": "A bicycle under the stars on a quiet hill. Printed on the front of a cotton tee.",
-    "price": "$14.99",
-    "prompt": "Simple bicycle on a grassy hill under a starry night sky with a warm yellow lamp glow, indigo blue and soft yellow palette, bold clean flat vector illustration, centered composition, printable t-shirt graphic on a plain white background, no text, no letters, no logos, no watermark"
+    "tee": "cream",
+    "prompt": "Original vintage engraving-style illustration of a generic curious stargazer looking through a brass telescope up at a huge sky of planets and stars, old-fashioned coat with no logos, deep ink blue, antique gold and parchment cream palette, fine line work and bold shapes, centered composition, printable t-shirt graphic, no text, no letters, no words, no logos, no real people, no resemblance to any existing famous character, no watermark"
   }
 ]
