@@ -3,6 +3,7 @@
   var select = document.getElementById("order-picture");
   var sizeEl = document.getElementById("order-size");
   var qtyEl = document.getElementById("order-qty");
+  var payEl = document.getElementById("order-pay");
   var emailEl = document.getElementById("order-email");
   var rightsEl = document.getElementById("order-rights");
   var note = document.getElementById("order-note");
@@ -91,6 +92,7 @@
     if (!(qty >= 1)) qty = 1;
     if (qty > 20) qty = 20;
     var email = emailEl.value.trim();
+    var pay = payEl ? payEl.value : "Debit or credit card";
     var total = "$" + (PRICE * qty).toFixed(2);
 
     var body =
@@ -100,8 +102,9 @@
       "Size: " + size + "\n" +
       "How many: " + qty + "\n" +
       "Total: " + total + " ($14.99 each)\n" +
+      "How I will pay: " + pay + "\n" +
       "My email: " + email + "\n\n" +
-      "I will pay on Cash App to $amenjohnson13 and send my receipt.\n" +
+      "I will pay by card or Cash App at https://cash.app/$amenjohnson13 and send my receipt.\n" +
       "My shipping address:\n" +
       (own
         ? "\nMy picture is attached. It is my own picture and has no logos, brands, or copied characters.\n"
