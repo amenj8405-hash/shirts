@@ -5,14 +5,14 @@
     "Facts: Each shirt costs $14.99 (USD) unless the price on the card says otherwise. " +
     "Shirts come in sizes S, M, L, XL and XXL. " +
     "Buyers can pick a design from the shop or put their own picture on a shirt. " +
-    "To order, the buyer pays on Cash App to $amenjohnson13 (https://cash.app/$amenjohnson13), " +
+    "To order, the buyer pays $14.99 per shirt at https://cash.app/$amenjohnson13 by debit card, credit card (Visa, Mastercard, American Express, Discover), or Cash App balance, " +
     "then emails the receipt to amenj8405@gmail.com with the picture, the size, and the shipping address. " +
     "For their own picture, the buyer attaches the picture file to the email. " +
     "The buyer's own picture must be their own picture. It must not have logos, brands, or copied cartoon characters. " +
     "All shop designs are original AI art: no logos, brands, or copied characters. " +
     "Shirts are printed and sent in the mail. Shirts cost $14.99 each. " +
     "Venmo and PayPal are coming soon, not yet available. " +
-    "Debit and credit cards work only through a Cash App for Business account. " +
+    "Debit and credit cards are accepted. Buyers do not need a Cash App account to pay by card. " +
     "If the person asks for a real person, an agent, or the owner, say the owner is not in the chat, " +
     "and tell them to tap the Email the owner button or email amenj8405@gmail.com. " +
     "For payment problems, missing shirts, or anything you are not sure about, " +
@@ -86,7 +86,7 @@
       return "Hi! Ask me about shirt prices, sizes, or using your own picture.";
     }
     if (/\b(venmo|paypal)\b/.test(t)) {
-      return "Venmo and PayPal are coming soon. For now, pay with Cash App at https://cash.app/$amenjohnson13.";
+      return "Venmo and PayPal are coming soon. For now, pay by debit card, credit card, or Cash App at https://cash.app/$amenjohnson13.";
     }
     if (/\b(own|my picture|my photo|upload|attach|send a picture|send my|photo)\b/.test(t)) {
       return "Yes, you can put your own picture on a shirt. Pick My own picture in the Make a shirt form and attach the picture file to the email. It must be your own picture, with no logos, brands, or copied characters.";
@@ -95,10 +95,10 @@
       return "All shop designs are original AI art: no logos, brands, or copied characters. If you send your own picture, it must be yours, like your own drawing or an original character.";
     }
     if (/\b(price|cost|how much|fee|expensive|dollar|\$|shirt|shirts|tee|tees|t-shirt|t-shirts|tshirt|size|sizes)\b/.test(t)) {
-      return "Each shirt costs $14.99 in sizes S to XXL. Pay on Cash App at https://cash.app/$amenjohnson13, then email your receipt with the picture, size, and shipping address to amenj8405@gmail.com.";
+      return "Each shirt costs $14.99 in sizes S to XXL. Pay by debit card, credit card, or Cash App at https://cash.app/$amenjohnson13, then email your receipt with the picture, size, and shipping address to amenj8405@gmail.com.";
     }
     if (/\b(pay|payment|cash|card|debit|credit|buy|purchase)\b/.test(t)) {
-      return "Pay on Cash App to $amenjohnson13: https://cash.app/$amenjohnson13. Each shirt is $14.99. Venmo and PayPal are coming soon.";
+      return "Pay by debit card, credit card, or Cash App at https://cash.app/$amenjohnson13. Each shirt is $14.99. Venmo and PayPal are coming soon.";
     }
     if (/\b(order|email|ship|shipping|deliver|delivery|receipt|address|get)\b/.test(t)) {
       return "Press Send shirt order by email on the Make a shirt form, or email amenj8405@gmail.com with the picture, size, and shipping address. After you pay, send your receipt and your shirt is printed and shipped.";
