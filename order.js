@@ -5,14 +5,30 @@
   var qtyEl = document.getElementById("order-qty");
   var payEl = document.getElementById("order-pay");
   var emailEl = document.getElementById("order-email");
+  var nameEl = document.getElementById("order-name");
+  var streetEl = document.getElementById("order-street");
+  var aptEl = document.getElementById("order-apt");
+  var cityEl = document.getElementById("order-city");
+  var stateEl = document.getElementById("order-state");
+  var zipEl = document.getElementById("order-zip");
   var rightsEl = document.getElementById("order-rights");
   var note = document.getElementById("order-note");
   if (!form || !select || !sizeEl || !qtyEl || !emailEl || !rightsEl) return;
 
   var OWN = "__own__";
   var PRICE = 14.99;
+  var SHIP_FIRST = 4.99;
+  var SHIP_EXTRA = 2.4;
   var designs = [];
   var picked = null;
+
+  function money(amount) {
+    return "$" + amount.toFixed(2);
+  }
+
+  function valueOf(el) {
+    return el ? el.value.trim() : "";
+  }
 
   function findTitle(id) {
     for (var i = 0; i < designs.length; i++) {
@@ -59,7 +75,7 @@
       note.textContent =
         "Good pick! " +
         findTitle(picked) +
-        " is chosen. Choose your size and how many shirts, then press the button to send your order.";
+        " is chosen. Choose your size and how many shirts, then fill in your shipping address and press the button to send your order.";
     }
   }
 
@@ -75,10 +91,10 @@
     if (!note) return;
     if (select.value === OWN) {
       note.textContent =
-        "For your own picture: press the button, attach the picture file to the email, add your shipping address, then press Send. Your picture must be yours, with no logos, brands, or copied characters.";
+        "For your own picture: fill in the form, press the button, attach the picture file to the email, then press Send. Your picture must be yours, with no logos, brands, or copied characters.";
     } else {
       note.textContent =
-        "Good pick! Choose your size and how many shirts, then press the button to send your order.";
+        "Good pick! Choose your size and how many shirts, fill in your shipping address, then press the button to send your order.";
     }
   });
 
@@ -91,36 +107,53 @@
     var qty = parseInt(qtyEl.value, 10);
     if (!(qty >= 1)) qty = 1;
     if (qty > 20) qty = 20;
-    var email = emailEl.value.trim();
+    var email = valueOf(emailEl);
     var pay = payEl ? payEl.value : "Debit or credit card";
-    var total = "$" + (PRICE * qty).toFixed(2);
+    var fullName = valueOf(nameEl);
+    var street = valueOf(streetEl);
+    var apt = valueOf(aptEl);
+    var city = valueOf(cityEl);
+    var state = valueOf(stateEl);
+    var zip = valueOf(zipEl);
+
+    var shirtsTotal = PRICE * qty;
+    var shipping = SHIP_FIRST + SHIP_EXTRA * (qty - 1);
+    var total = shirtsTotal + shipping;
+
+    var address =
+      (fullName ? fullName + "\n" : "") +
+      (street ? street + (apt ? ", " + apt : "") + "\n" : "") +
+      (city || state || zip ? (city + ", " + state + " " + zip).trim() + "\n" : "") +
+      "United States";
 
     var body =
-      "Hello,\n\n" +
-      "I want a shirt from AI Shirt Shop.\n\n" +
+      "Hello Dreamframe Tees,\n\n" +
+      "I want to order a shirt.\n\n" +
       "Picture on the shirt: " + title + (own ? " (picture is attached to this email)" : "") + "\n" +
       "Size: " + size + "\n" +
       "How many: " + qty + "\n" +
-      "Total: " + total + " ($14.99 each)\n" +
+      "Shirts: " + money(shirtsTotal) + " ($14.99 each)\n" +
+      "Shipping: " + money(shipping) + " (US)\n" +
+      "Total: " + money(total) + "\n" +
       "How I will pay: " + pay + "\n" +
       "My email: " + email + "\n\n" +
-      "I will pay by card or Cash App at https://cash.app/$amenjohnson13 and send my receipt.\n" +
-      "My shipping address:\n" +
+      "Ship to:\n" + address + "\n\n" +
+      "I will pay at https://cash.app/$amenjohnson13 and send my receipt.\n" +
       (own
         ? "\nMy picture is attached. It is my own picture and has no logos, brands, or copied characters.\n"
         : "") +
-      "\n(From the AI Shirt Shop order form.)";
+      "\n(From the Dreamframe Tees order form.)";
 
     window.location.href =
       "mailto:amenj8405@gmail.com?subject=" +
-      encodeURIComponent("Shirt order: " + title + " (size " + size + ")") +
+      encodeURIComponent("Order: " + title + " (size " + size + ")") +
       "&body=" +
       encodeURIComponent(body);
 
     if (note) {
       note.textContent = own
-        ? "Opening your email app. Attach your picture file to the email, add your shipping address, then press Send."
-        : "Opening your email app with the order ready to send. Add your shipping address, then press Send.";
+        ? "Opening your email app. Attach your picture file to the email, then press Send."
+        : "Opening your email app with the order ready to send. Press Send in your email app to finish.";
     }
   });
 })();
