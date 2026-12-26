@@ -15,7 +15,7 @@
     var thumb = el("div", "thumb");
     var img = el("img");
     img.src = item.image;
-    img.alt = item.title || "AI shirt";
+    img.alt = item.title || "Shirt design";
     img.loading = "lazy";
     thumb.appendChild(img);
     thumb.appendChild(el("span", "badge", "Shirt"));

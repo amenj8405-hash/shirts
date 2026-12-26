@@ -1,4 +1,4 @@
-name: Make AI shirt
+name: Make a shirt design
 
 on:
   schedule:
@@ -34,6 +34,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to save."
           else
-            git commit -m "Add a new AI shirt"
+            git commit -m "Add a new shirt design"
             git push
           fi
