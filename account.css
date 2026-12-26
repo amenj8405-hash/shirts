@@ -1,0 +1,153 @@
+/* Customer accounts: log in button, panel and orders list. */
+.nav-account {
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #6d3bf6;
+  background: #f2ecff;
+  border: 1px solid #d9ccff;
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  cursor: pointer;
+  max-width: 14rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nav-account:hover,
+.nav-account:focus-visible {
+  background: #e6dcff;
+}
+
+.account-panel {
+  position: fixed;
+  top: 68px;
+  right: 16px;
+  z-index: 60;
+  width: min(350px, calc(100vw - 32px));
+  max-height: calc(100vh - 90px);
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid #e3d9ff;
+  border-radius: 16px;
+  box-shadow: 0 18px 40px rgba(40, 20, 90, 0.22);
+  padding: 1rem;
+}
+
+.account-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+  font-weight: 700;
+}
+
+.account-tabs {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 0.7rem;
+}
+
+.account-tab {
+  flex: 1;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid #d9ccff;
+  background: #fff;
+  color: #4a2bb8;
+  cursor: pointer;
+}
+
+.account-tab.is-on {
+  background: #6d3bf6;
+  border-color: #6d3bf6;
+  color: #fff;
+}
+
+.account-form label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin: 0.5rem 0 0.2rem;
+}
+
+.account-form input,
+.account-form select {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 0.92rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid #cfc6e6;
+  border-radius: 10px;
+}
+
+.account-form .button {
+  margin-top: 0.7rem;
+}
+
+.account-orders {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.4rem 0 0.8rem;
+}
+
+.account-order {
+  border: 1px solid #e3d9ff;
+  border-radius: 12px;
+  padding: 0.6rem 0.7rem;
+  background: #faf7ff;
+}
+
+.account-order.is-last {
+  border-color: #ff9a3c;
+  background: #fff6ec;
+}
+
+.account-order strong {
+  display: block;
+  font-size: 0.92rem;
+}
+
+.account-order small {
+  display: block;
+  color: #5b5470;
+  margin-top: 0.15rem;
+}
+
+.account-order .button {
+  margin-top: 0.45rem;
+}
+
+.account-status-paid {
+  color: #147c46;
+  font-weight: 600;
+}
+
+.account-status-unpaid {
+  color: #a35a00;
+  font-weight: 600;
+}
+
+.account-sep {
+  border-top: 1px solid #eee6ff;
+  margin: 0.8rem 0;
+}
+
+@media (max-width: 560px) {
+  .nav-links .nav-account-item {
+    display: block;
+    margin-top: 0.3rem;
+  }
+
+  .account-panel {
+    top: auto;
+    bottom: 16px;
+    right: 16px;
+  }
+}
