@@ -21,7 +21,7 @@
     "The buyer pays " + PRICE_SHIRT + " per shirt in one of two ways: by debit card or credit card (Visa, Mastercard, American Express, Discover) at https://cash.app/$amenjohnson13, or by sending the money in the Cash App app to $amenjohnson13. Then the buyer emails the payment receipt to amenj8405@gmail.com. The Make a shirt form lets the buyer pick which way they will pay. " +
     "For their own picture, the buyer attaches the picture file to the email. " +
     "The buyer's own picture must be their own picture. It must not have logos, brands, or copied cartoon characters. " +
-    "All shop designs are original art: no logos, brands, or copied characters. " +
+    "Shop designs are safe to print: the classic paintings (Mona Lisa, The Great Wave, Starry Night, Girl with a Pearl Earring, The Scream, and The Kiss) are public domain, and the two football designs are original art made for Dreamframe Tees. There are no logos, brands, or copyrighted characters. " +
     "If a shirt arrives damaged or with the wrong design or size, the buyer emails amenj8405@gmail.com within 30 days with a photo. The shop reprints it or refunds it. " +
     "Shirts are made to order, so the shop cannot exchange a shirt for another size. The buyer can check the size chart on the page before ordering. " +
     "Venmo and PayPal are coming soon, not yet available. " +
@@ -123,8 +123,8 @@
     if (/\b(own|my picture|my photo|upload|attach|send a picture|send my|photo)\b/.test(t)) {
       return "Yes, you can put your own picture on a shirt. Pick My own picture in the Make a shirt form and attach the picture file to the email. It must be your own picture, with no logos, brands, or copied characters.";
     }
-    if (/\b(cartoon|character|copy|copyright|brand|logo|original)\b/.test(t)) {
-      return "All shop designs are original art: no logos, brands, or copied characters. If you send your own picture, it must be yours, like your own drawing or an original character.";
+    if (/\b(art|design|designs|mona lisa|painting|paintings|classic|masterpiece|public domain|original|football|soccer|player|players|cartoon|character|copy|copyright|brand|logo)\b/.test(t)) {
+      return "We print classic paintings that are public domain, like the Mona Lisa, The Great Wave, and The Starry Night. We also have two original football designs. No logos, brands, or copyrighted characters. If you send your own picture, it must be yours.";
     }
     if (/\b(ship|shipping|deliver|delivery|arrive|arrives|track|tracking|how long|business day|business days)\b/.test(t)) {
       return "US shipping is $4.99 for the first shirt and $2.40 for each extra shirt. Shirts are made to order: printing takes 2 to 5 business days, then delivery takes 2 to 5 more business days. We email your tracking number when your shirt ships.";

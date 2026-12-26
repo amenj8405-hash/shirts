@@ -3,6 +3,7 @@
   if (!grid) return;
 
   var FALLBACK_IMAGE = "images/shirt-placeholder-1.svg";
+  var TEES = { cream: 1, navy: 1, sand: 1, black: 1, heather: 1, white: 1 };
 
   // Launch offer: 20% off until March 31, 2027 (UTC). After that date the
   // prices on the cards, in the order form, in the chat and in the banner go
@@ -71,17 +72,60 @@
     return fallback;
   }
 
+  function teeName(item) {
+    if (typeof item.tee === "string" && Object.prototype.hasOwnProperty.call(TEES, item.tee)) {
+      return item.tee;
+    }
+    return "cream";
+  }
+
+  function aspectOf(item) {
+    var w = parseFloat(item.width);
+    var h = parseFloat(item.height);
+    if (isFinite(w) && isFinite(h) && w > 0 && h > 0) return w / h;
+    return 1;
+  }
+
+  function printClass(item) {
+    var a = aspectOf(item);
+    if (a <= 0.75) return "print-tall";
+    if (a <= 0.92) return "print-portrait";
+    if (a >= 1.18) return "print-landscape";
+    return "print-square";
+  }
+
+  // The shirt mockup is made in the page: a tee picture with the art on the
+  // chest.
+  function makeMockup(item, title) {
+    var mockup = el("div", "mockup");
+
+    var tee = el("img", "mockup-tee");
+    tee.src = "images/tee-" + teeName(item) + ".svg";
+    tee.alt = "";
+    mockup.appendChild(tee);
+
+    var print = el("img", "mockup-print " + printClass(item));
+    print.src = safeUrl(item.image, FALLBACK_IMAGE);
+    print.alt = title;
+    print.loading = "lazy";
+    print.addEventListener("error", function () {
+      while (mockup.firstChild) mockup.removeChild(mockup.firstChild);
+      var fallback = el("img", "mockup-fallback");
+      fallback.src = FALLBACK_IMAGE;
+      fallback.alt = title;
+      mockup.appendChild(fallback);
+    });
+    mockup.appendChild(print);
+    return mockup;
+  }
+
   function makeCard(item) {
     if (!item || typeof item !== "object") return null;
     var title = text(item.title, "Shirt design");
     var card = el("article", "card");
 
     var thumb = el("div", "thumb");
-    var img = el("img");
-    img.src = safeUrl(item.image, FALLBACK_IMAGE);
-    img.alt = title;
-    img.loading = "lazy";
-    thumb.appendChild(img);
+    thumb.appendChild(makeMockup(item, title));
     thumb.appendChild(el("span", "badge", "Shirt"));
     card.appendChild(thumb);
 
