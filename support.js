@@ -18,7 +18,7 @@
     "Every shirt is made to order. Printing takes 2 to 5 business days, then US delivery takes 2 to 5 more business days. The buyer gets a tracking number by email when the shirt ships. " +
     "Buyers can pick a design from the shop or put their own picture on a shirt. " +
     "To order, the buyer fills in the Make a shirt form. The form opens their email app with the order, size, shipping address and payment method ready to send to amenj8405@gmail.com. " +
-    "The buyer pays " + PRICE_SHIRT + " per shirt at https://cash.app/$amenjohnson13 by debit card, credit card (Visa, Mastercard, American Express, Discover), or Cash App balance, then emails the payment receipt to amenj8405@gmail.com. " +
+    "The buyer pays " + PRICE_SHIRT + " per shirt in one of two ways: by debit card or credit card (Visa, Mastercard, American Express, Discover) at https://cash.app/$amenjohnson13, or by sending the money in the Cash App app to $amenjohnson13. Then the buyer emails the payment receipt to amenj8405@gmail.com. The Make a shirt form lets the buyer pick which way they will pay. " +
     "For their own picture, the buyer attaches the picture file to the email. " +
     "The buyer's own picture must be their own picture. It must not have logos, brands, or copied cartoon characters. " +
     "All shop designs are original art: no logos, brands, or copied characters. " +
@@ -118,7 +118,7 @@
         : "The launch offer has ended. Each shirt is $14.99. Shipping is $4.99 for the first shirt and $2.40 for each extra shirt.";
     }
     if (/\b(venmo|paypal)\b/.test(t)) {
-      return "Venmo and PayPal are coming soon. For now, pay by debit card, credit card, or Cash App at https://cash.app/$amenjohnson13.";
+      return "Venmo and PayPal are coming soon. For now, pay by debit card or credit card at https://cash.app/$amenjohnson13, or send the money in the Cash App app to $amenjohnson13.";
     }
     if (/\b(own|my picture|my photo|upload|attach|send a picture|send my|photo)\b/.test(t)) {
       return "Yes, you can put your own picture on a shirt. Pick My own picture in the Make a shirt form and attach the picture file to the email. It must be your own picture, with no logos, brands, or copied characters.";
@@ -136,7 +136,7 @@
       return "Each shirt costs " + PRICE_SHIRT + " in sizes S to XXL. US shipping is $4.99 for the first shirt and $2.40 for each extra shirt. Pay by debit card, credit card, or Cash App at https://cash.app/$amenjohnson13, then use the Make a shirt form to send your order.";
     }
     if (/\b(pay|payment|cash|card|debit|credit|buy|purchase)\b/.test(t)) {
-      return "Pay by debit card, credit card, or Cash App at https://cash.app/$amenjohnson13. Each shirt is " + PRICE_SHIRT + ". Venmo and PayPal are coming soon.";
+      return "Pay by card at https://cash.app/$amenjohnson13, or in the Cash App app to $amenjohnson13. Each shirt is " + PRICE_SHIRT + ". Venmo and PayPal are coming soon.";
     }
     if (/\b(order|email|receipt|address|get)\b/.test(t)) {
       return "Use the Make a shirt form on the page. It opens your email app with your order, size, shipping address, and payment method ready to send. After you pay and send your receipt, we print your shirt and ship it to you.";
