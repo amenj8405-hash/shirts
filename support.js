@@ -1,23 +1,26 @@
 (function () {
   var API = "https://text.pollinations.ai/openai";
   var SYSTEM_PROMPT =
-    "You are the support helper for AI Shirt Shop. " +
+    "You are the support helper for Dreamframe Tees (amenj8405-hash.github.io/shirts). " +
     "Facts: Each shirt costs $14.99 (USD) unless the price on the card says otherwise. " +
     "Shirts come in sizes S, M, L, XL and XXL. " +
+    "US shipping is $4.99 for the first shirt and $2.40 for each extra shirt in the same order. The shop ships inside the United States only. " +
+    "Every shirt is made to order. Printing takes 2 to 5 business days, then US delivery takes 2 to 5 more business days. The buyer gets a tracking number by email when the shirt ships. " +
     "Buyers can pick a design from the shop or put their own picture on a shirt. " +
-    "To order, the buyer pays $14.99 per shirt at https://cash.app/$amenjohnson13 by debit card, credit card (Visa, Mastercard, American Express, Discover), or Cash App balance, " +
-    "then emails the receipt to amenj8405@gmail.com with the picture, the size, and the shipping address. " +
+    "To order, the buyer fills in the Make a shirt form. The form opens their email app with the order, size, shipping address and payment method ready to send to amenj8405@gmail.com. " +
+    "The buyer pays $14.99 per shirt at https://cash.app/$amenjohnson13 by debit card, credit card (Visa, Mastercard, American Express, Discover), or Cash App balance, then emails the payment receipt to amenj8405@gmail.com. " +
     "For their own picture, the buyer attaches the picture file to the email. " +
     "The buyer's own picture must be their own picture. It must not have logos, brands, or copied cartoon characters. " +
-    "All shop designs are original AI art: no logos, brands, or copied characters. " +
-    "Shirts are printed and sent in the mail. Shirts cost $14.99 each. " +
+    "All shop designs are original art: no logos, brands, or copied characters. " +
+    "If a shirt arrives damaged or with the wrong design or size, the buyer emails amenj8405@gmail.com within 30 days with a photo. The shop reprints it or refunds it. " +
+    "Shirts are made to order, so the shop cannot exchange a shirt for another size. The buyer can check the size chart on the page before ordering. " +
     "Venmo and PayPal are coming soon, not yet available. " +
     "Debit and credit cards are accepted. Buyers do not need a Cash App account to pay by card. " +
     "If the person asks for a real person, an agent, or the owner, say the owner is not in the chat, " +
     "and tell them to tap the Email the owner button or email amenj8405@gmail.com. " +
     "For payment problems, missing shirts, or anything you are not sure about, " +
     "tell the person to email amenj8405@gmail.com. " +
-    "Do not invent discounts, refunds, or other payment methods. " +
+    "Do not invent discounts, refunds, shipping, or other payment methods. " +
     "Reply in simple English, in 2 short sentences at most.";
 
   var toggle = document.getElementById("chat-toggle");
@@ -58,7 +61,7 @@
     toggle.setAttribute("aria-expanded", "true");
     if (!greeted) {
       greeted = true;
-      addMessage("bot", "Hi! Ask me about shirt prices, sizes, or using your own picture.");
+      addMessage("bot", "Hi! Ask me about shirt prices, sizes, shipping, or using your own picture.");
     }
     input.focus();
   }
@@ -83,7 +86,7 @@
   function localAnswer(text) {
     var t = text.toLowerCase();
     if (/\b(hi|hello|hey|morning|afternoon|evening)\b/.test(t)) {
-      return "Hi! Ask me about shirt prices, sizes, or using your own picture.";
+      return "Hi! Ask me about shirt prices, sizes, shipping, or using your own picture.";
     }
     if (/\b(venmo|paypal)\b/.test(t)) {
       return "Venmo and PayPal are coming soon. For now, pay by debit card, credit card, or Cash App at https://cash.app/$amenjohnson13.";
@@ -92,21 +95,27 @@
       return "Yes, you can put your own picture on a shirt. Pick My own picture in the Make a shirt form and attach the picture file to the email. It must be your own picture, with no logos, brands, or copied characters.";
     }
     if (/\b(cartoon|character|copy|copyright|brand|logo|original)\b/.test(t)) {
-      return "All shop designs are original AI art: no logos, brands, or copied characters. If you send your own picture, it must be yours, like your own drawing or an original character.";
+      return "All shop designs are original art: no logos, brands, or copied characters. If you send your own picture, it must be yours, like your own drawing or an original character.";
+    }
+    if (/\b(ship|shipping|deliver|delivery|arrive|arrives|track|tracking|how long|business day|business days)\b/.test(t)) {
+      return "US shipping is $4.99 for the first shirt and $2.40 for each extra shirt. Shirts are made to order: printing takes 2 to 5 business days, then delivery takes 2 to 5 more business days. We email your tracking number when your shirt ships.";
+    }
+    if (/\b(return|refund|exchange|damaged|wrong|broken)\b/.test(t)) {
+      return "If your shirt arrives damaged or with the wrong design or size, email amenj8405@gmail.com within 30 days with a photo. We will reprint it or refund you. Made-to-order shirts cannot be exchanged for another size.";
     }
     if (/\b(price|cost|how much|fee|expensive|dollar|\$|shirt|shirts|tee|tees|t-shirt|t-shirts|tshirt|size|sizes)\b/.test(t)) {
-      return "Each shirt costs $14.99 in sizes S to XXL. Pay by debit card, credit card, or Cash App at https://cash.app/$amenjohnson13, then email your receipt with the picture, size, and shipping address to amenj8405@gmail.com.";
+      return "Each shirt costs $14.99 in sizes S to XXL. US shipping is $4.99 for the first shirt and $2.40 for each extra shirt. Pay by debit card, credit card, or Cash App at https://cash.app/$amenjohnson13, then use the Make a shirt form to send your order.";
     }
     if (/\b(pay|payment|cash|card|debit|credit|buy|purchase)\b/.test(t)) {
       return "Pay by debit card, credit card, or Cash App at https://cash.app/$amenjohnson13. Each shirt is $14.99. Venmo and PayPal are coming soon.";
     }
-    if (/\b(order|email|ship|shipping|deliver|delivery|receipt|address|get)\b/.test(t)) {
-      return "Press Send shirt order by email on the Make a shirt form, or email amenj8405@gmail.com with the picture, size, and shipping address. After you pay, send your receipt and your shirt is printed and shipped.";
+    if (/\b(order|email|receipt|address|get)\b/.test(t)) {
+      return "Use the Make a shirt form on the page. It opens your email app with your order, size, shipping address, and payment method ready to send. After you pay and send your receipt, we print your shirt and ship it to you.";
     }
-    if (/\b(human|person|contact|help|owner|refund|problem|issue)\b/.test(t)) {
+    if (/\b(human|person|contact|help|owner|problem|issue)\b/.test(t)) {
       return "Email amenj8405@gmail.com and you will get a reply.";
     }
-    return "I can help with shirt prices, sizes, your own picture, payment, and shipping. For anything else, email amenj8405@gmail.com.";
+    return "I can help with shirt prices, sizes, shipping, your own picture, and payment. For anything else, email amenj8405@gmail.com.";
   }
 
   var AGENT_RE =
@@ -123,11 +132,11 @@
     );
 
     var body =
-      "Hello,\n\n" + latest + "\n\n(From the AI Shirt Shop chat)";
+      "Hello,\n\n" + latest + "\n\n(From the Dreamframe Tees chat)";
     var link = el("a", "button button-small", "Email the owner");
     link.href =
       "mailto:amenj8405@gmail.com?subject=" +
-      encodeURIComponent("Shirt shop chat: message from a visitor") +
+      encodeURIComponent("Dreamframe Tees chat: message from a visitor") +
       "&body=" +
       encodeURIComponent(body);
     box.appendChild(link);
