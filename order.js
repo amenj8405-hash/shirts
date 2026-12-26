@@ -185,5 +185,19 @@
         ? "Opening your email app. Attach your picture file to the email, then press Send."
         : "Opening your email app with the order ready to send. Press Send in your email app to finish.";
     }
+
+    if (window.ShopAccount && window.ShopAccount.user && window.ShopAccount.user()) {
+      window.ShopAccount.saveOrder({
+        summary: qty + " x " + title + " (size " + size + ", " + pay + ")",
+        amount: total
+      })
+        .then(function (row) {
+          if (row && note) {
+            note.textContent +=
+              " Saved to your account. Open your account and tap I paid after you send the payment.";
+          }
+        })
+        .catch(function () {});
+    }
   });
 })();
