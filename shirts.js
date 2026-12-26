@@ -4,11 +4,55 @@
 
   var FALLBACK_IMAGE = "images/shirt-placeholder-1.svg";
 
+  // Launch offer: 20% off until March 31, 2027 (UTC). After that date the
+  // prices on the cards, in the order form, in the chat and in the banner go
+  // back to normal.
+  var OFFER_END = Date.UTC(2027, 2, 31, 23, 59, 59);
+  var OFFER = Date.now() <= OFFER_END;
+  var OFFER_RATE = 0.8;
+
   function el(tag, className, text) {
     var node = document.createElement(tag);
     if (className) node.className = className;
     if (text !== undefined) node.textContent = text;
     return node;
+  }
+
+  function money(amount) {
+    return "$" + amount.toFixed(2);
+  }
+
+  function priceNumber(text) {
+    var value = parseFloat(String(text).replace(/[^0-9.]/g, ""));
+    return isFinite(value) ? value : null;
+  }
+
+  function offerPrice(regularText) {
+    var value = priceNumber(regularText);
+    if (value === null) return String(regularText);
+    return money(OFFER ? value * OFFER_RATE : value);
+  }
+
+  function priceGroup(regularText) {
+    var value = priceNumber(regularText);
+    var group = el("span", "price-group");
+    if (value === null) {
+      group.appendChild(el("span", "price", String(regularText)));
+      return group;
+    }
+    group.appendChild(el("span", "price", money(OFFER ? value * OFFER_RATE : value)));
+    if (OFFER) group.appendChild(el("span", "price-old", money(value)));
+    return group;
+  }
+
+  function applyOffer() {
+    var banners = document.querySelectorAll(".launch-offer");
+    for (var i = 0; i < banners.length; i++) banners[i].hidden = !OFFER;
+    var prices = document.querySelectorAll(".js-price");
+    for (var j = 0; j < prices.length; j++) {
+      var regular = prices[j].getAttribute("data-regular");
+      prices[j].textContent = offerPrice(regular);
+    }
   }
 
   // Only allow a file on this site or an https link. Blocks javascript:,
@@ -47,7 +91,7 @@
     if (description) body.appendChild(el("p", "", description));
 
     var row = el("div", "price-row");
-    row.appendChild(el("span", "price", text(item.price, "")));
+    row.appendChild(priceGroup(text(item.price, "")));
     var pick = el("a", "button button-small", "Use this design");
     pick.href = "#make";
     pick.setAttribute("data-design", text(item.id, ""));
@@ -57,6 +101,8 @@
     card.appendChild(body);
     return card;
   }
+
+  applyOffer();
 
   fetch("shirts.json")
     .then(function (res) {

@@ -1,0 +1,33 @@
+/* Launch offer styles: dated banner, sale price with old price, inline prices */
+.launch-offer {
+  display: inline-block;
+  margin: 0 0 1.25rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  border: 2px solid #f97316;
+  background: #fff7ed;
+  color: #9a3412;
+  font-size: 0.95rem;
+  box-shadow: 0 6px 16px rgba(249, 115, 22, 0.18);
+}
+
+.launch-offer[hidden] {
+  display: none;
+}
+
+.price-group {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.price-old {
+  color: var(--muted);
+  font-size: 0.92rem;
+  text-decoration: line-through;
+}
+
+.js-price {
+  font-weight: 700;
+  color: var(--accent-dark);
+}

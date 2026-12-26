@@ -16,7 +16,9 @@
   if (!form || !select || !sizeEl || !qtyEl || !emailEl || !rightsEl) return;
 
   var OWN = "__own__";
-  var PRICE = 14.99;
+  // Launch offer: 20% off until March 31, 2027 (UTC), then the regular price.
+  var OFFER_END = Date.UTC(2027, 2, 31, 23, 59, 59);
+  var PRICE = Date.now() <= OFFER_END ? 11.99 : 14.99;
   var SHIP_FIRST = 4.99;
   var SHIP_EXTRA = 2.4;
   var designs = [];
@@ -141,7 +143,7 @@
       "Picture on the shirt: " + title + (own ? " (picture is attached to this email)" : "") + "\n" +
       "Size: " + size + "\n" +
       "How many: " + qty + "\n" +
-      "Shirts: " + money(shirtsTotal) + " ($14.99 each)\n" +
+      "Shirts: " + money(shirtsTotal) + " (" + money(PRICE) + " each)\n" +
       "Shipping: " + money(shipping) + " (US)\n" +
       "Total: " + money(total) + "\n" +
       "How I will pay: " + pay + "\n" +
