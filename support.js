@@ -1,14 +1,24 @@
 (function () {
   var API = "https://text.pollinations.ai/openai";
+
+  // Launch offer: 20% off until March 31, 2027 (UTC).
+  var OFFER_END = Date.UTC(2027, 2, 31, 23, 59, 59);
+  var OFFER = Date.now() <= OFFER_END;
+  var PRICE_SHIRT = OFFER ? "$11.99" : "$14.99";
+  var OFFER_LINE = OFFER
+    ? "Launch offer until March 31, 2027: 20% off. Each shirt is $11.99. After March 31, the price goes back to $14.99. "
+    : "";
+
   var SYSTEM_PROMPT =
     "You are the support helper for Dreamframe Tees (amenj8405-hash.github.io/shirts). " +
-    "Facts: Each shirt costs $14.99 (USD) unless the price on the card says otherwise. " +
+    "Facts: Each shirt costs " + PRICE_SHIRT + " (USD) unless the price on the card says otherwise. " +
+    OFFER_LINE +
     "Shirts come in sizes S, M, L, XL and XXL. " +
     "US shipping is $4.99 for the first shirt and $2.40 for each extra shirt in the same order. The shop ships inside the United States only. " +
     "Every shirt is made to order. Printing takes 2 to 5 business days, then US delivery takes 2 to 5 more business days. The buyer gets a tracking number by email when the shirt ships. " +
     "Buyers can pick a design from the shop or put their own picture on a shirt. " +
     "To order, the buyer fills in the Make a shirt form. The form opens their email app with the order, size, shipping address and payment method ready to send to amenj8405@gmail.com. " +
-    "The buyer pays $14.99 per shirt at https://cash.app/$amenjohnson13 by debit card, credit card (Visa, Mastercard, American Express, Discover), or Cash App balance, then emails the payment receipt to amenj8405@gmail.com. " +
+    "The buyer pays " + PRICE_SHIRT + " per shirt at https://cash.app/$amenjohnson13 by debit card, credit card (Visa, Mastercard, American Express, Discover), or Cash App balance, then emails the payment receipt to amenj8405@gmail.com. " +
     "For their own picture, the buyer attaches the picture file to the email. " +
     "The buyer's own picture must be their own picture. It must not have logos, brands, or copied cartoon characters. " +
     "All shop designs are original art: no logos, brands, or copied characters. " +
@@ -102,6 +112,11 @@
     if (/\b(hi|hello|hey|morning|afternoon|evening)\b/.test(t)) {
       return "Hi! Ask me about shirt prices, sizes, shipping, or using your own picture.";
     }
+    if (/\b(discount|deal|offer|sale|promo|coupon|launch|20%)\b/.test(t)) {
+      return OFFER
+        ? "Yes! Launch offer until March 31, 2027: 20% off every shirt, so each shirt is $11.99 instead of $14.99. Shipping stays $4.99 for the first shirt and $2.40 for each extra shirt."
+        : "The launch offer has ended. Each shirt is $14.99. Shipping is $4.99 for the first shirt and $2.40 for each extra shirt.";
+    }
     if (/\b(venmo|paypal)\b/.test(t)) {
       return "Venmo and PayPal are coming soon. For now, pay by debit card, credit card, or Cash App at https://cash.app/$amenjohnson13.";
     }
@@ -118,10 +133,10 @@
       return "If your shirt arrives damaged or with the wrong design or size, email amenj8405@gmail.com within 30 days with a photo. We will reprint it or refund you. Made-to-order shirts cannot be exchanged for another size.";
     }
     if (/\b(price|cost|how much|fee|expensive|dollar|\$|shirt|shirts|tee|tees|t-shirt|t-shirts|tshirt|size|sizes)\b/.test(t)) {
-      return "Each shirt costs $14.99 in sizes S to XXL. US shipping is $4.99 for the first shirt and $2.40 for each extra shirt. Pay by debit card, credit card, or Cash App at https://cash.app/$amenjohnson13, then use the Make a shirt form to send your order.";
+      return "Each shirt costs " + PRICE_SHIRT + " in sizes S to XXL. US shipping is $4.99 for the first shirt and $2.40 for each extra shirt. Pay by debit card, credit card, or Cash App at https://cash.app/$amenjohnson13, then use the Make a shirt form to send your order.";
     }
     if (/\b(pay|payment|cash|card|debit|credit|buy|purchase)\b/.test(t)) {
-      return "Pay by debit card, credit card, or Cash App at https://cash.app/$amenjohnson13. Each shirt is $14.99. Venmo and PayPal are coming soon.";
+      return "Pay by debit card, credit card, or Cash App at https://cash.app/$amenjohnson13. Each shirt is " + PRICE_SHIRT + ". Venmo and PayPal are coming soon.";
     }
     if (/\b(order|email|receipt|address|get)\b/.test(t)) {
       return "Use the Make a shirt form on the page. It opens your email app with your order, size, shipping address, and payment method ready to send. After you pay and send your receipt, we print your shirt and ship it to you.";
