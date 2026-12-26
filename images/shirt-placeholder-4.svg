@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="AI shirt placeholder">
+  <rect width="400" height="400" fill="#eceef3"/>
+  <polygon points="150,70 94,84 62,158 98,180 118,146 118,330 282,330 282,146 302,180 338,158 306,84 250,70" fill="#ffffff" stroke="#d2d7e1" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M150 70 Q200 112 250 70" fill="#eceef3" stroke="#d2d7e1" stroke-width="3"/>
+  <line x1="182" y1="160" x2="182" y2="146" stroke="#3fa9a0" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="182" cy="142" r="6" fill="#f2c14e"/>
+  <rect x="158" y="158" width="74" height="56" rx="16" fill="#3fa9a0"/>
+  <circle cx="178" cy="186" r="8" fill="#ffffff"/>
+  <circle cx="212" cy="186" r="8" fill="#ffffff"/>
+  <circle cx="179" cy="187" r="3.5" fill="#232a5c"/>
+  <circle cx="213" cy="187" r="3.5" fill="#232a5c"/>
+  <rect x="184" y="201" width="22" height="4" rx="2" fill="#232a5c"/>
+  <rect x="172" y="222" width="46" height="44" rx="10" fill="#f2c14e"/>
+  <line x1="246" y1="262" x2="246" y2="228" stroke="#3f8f5a" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="246" cy="214" r="7" fill="#f08db0"/>
+  <circle cx="233" cy="222" r="6" fill="#f08db0"/>
+  <circle cx="259" cy="222" r="6" fill="#f08db0"/>
+  <circle cx="246" cy="228" r="6" fill="#f08db0"/>
+  <circle cx="246" cy="221" r="4.5" fill="#f2c14e"/>
+</svg>

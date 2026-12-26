@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Milo the Fox shirt">
+  <rect width="400" height="400" fill="#eceef3"/>
+  <polygon points="150,70 94,84 62,158 98,180 118,146 118,330 282,330 282,146 302,180 338,158 306,84 250,70" fill="#ffffff" stroke="#d2d7e1" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M150 70 Q200 112 250 70" fill="#eceef3" stroke="#d2d7e1" stroke-width="3"/>
+  <polygon points="162,176 158,130 194,156" fill="#e8743b"/>
+  <polygon points="238,176 242,130 206,156" fill="#e8743b"/>
+  <polygon points="168,168 166,144 186,158" fill="#fbe3d0"/>
+  <polygon points="232,168 234,144 214,158" fill="#fbe3d0"/>
+  <circle cx="200" cy="196" r="38" fill="#e8743b"/>
+  <ellipse cx="200" cy="214" rx="22" ry="15" fill="#fdf1e3"/>
+  <circle cx="186" cy="190" r="4.5" fill="#3a2a24"/>
+  <circle cx="214" cy="190" r="4.5" fill="#3a2a24"/>
+  <circle cx="200" cy="207" r="5" fill="#3a2a24"/>
+  <path d="M192 216 Q200 224 208 216" fill="none" stroke="#3a2a24" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="164" y="236" width="72" height="16" rx="8" fill="#3fa9a0"/>
+  <rect x="170" y="248" width="14" height="30" rx="6" fill="#3fa9a0"/>
+</svg>
