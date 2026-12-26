@@ -49,10 +49,19 @@ a {
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
   font-weight: 700;
   color: var(--text);
   text-decoration: none;
   letter-spacing: -0.01em;
+  font-size: 1.05rem;
+}
+
+.brand-mark {
+  flex: none;
+  border-radius: 8px;
 }
 
 .nav-links {
@@ -551,6 +560,64 @@ main {
   font-size: 0.85rem;
 }
 
+.form-part {
+  margin: 0.7rem 0 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1.3fr 0.8fr 1fr;
+  gap: 0.6rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.policy-list {
+  max-width: 42rem;
+  margin: 0.5rem 0 0;
+  padding-left: 1.15rem;
+  color: var(--muted);
+}
+
+.policy-list li {
+  margin-bottom: 0.55rem;
+}
+
+.size-chart {
+  border-collapse: collapse;
+  margin-top: 1.25rem;
+  font-size: 0.95rem;
+}
+
+.size-chart caption {
+  text-align: left;
+  margin-bottom: 0.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.size-chart th,
+.size-chart td {
+  border: 1px solid var(--border);
+  padding: 0.45rem 0.85rem;
+  text-align: center;
+}
+
+.size-chart thead th,
+.size-chart tbody th {
+  background: var(--surface);
+}
+
 @media (max-width: 520px) {
   .hero {
     padding: 3rem 0 2.5rem;
@@ -558,5 +625,9 @@ main {
 
   .nav-links {
     gap: 0.9rem;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
   }
 }
