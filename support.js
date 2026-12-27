@@ -14,6 +14,10 @@
     "Facts: Each shirt costs " + PRICE_SHIRT + " (USD) unless the price on the card says otherwise. " +
     OFFER_LINE +
     "Shirts come in sizes S, M, L, XL and XXL. " +
+    "The shirts are high quality: premium 100% combed ring-spun cotton (heather grey is 90% cotton, 10% polyester), 4.2 oz, pre-shrunk, side-seamed, modern retail fit, with a soft tear-away label. " +
+    "Sizes are unisex. Chest width laid flat: S 18, M 20, L 22, XL 24, XXL 26 inches. Body length: S 27, M 28, L 29, XL 30, XXL 31 inches. " +
+    "The art is printed direct to the shirt from a high-resolution print file, so the print is soft, stretches with the fabric, and does not crack or peel. " +
+    "Care: wash cold inside out, tumble dry low, do not iron the print, do not dry clean. " +
     "US shipping is $4.99 for the first shirt and $2.40 for each extra shirt in the same order. The shop ships inside the United States only. " +
     "Every shirt is made to order. Printing takes 2 to 5 business days, then US delivery takes 2 to 5 more business days. The buyer gets a tracking number by email when the shirt ships. " +
     "Buyers can pick a design from the shop or put their own picture on a shirt. " +
@@ -131,6 +135,12 @@
     }
     if (/\b(return|refund|exchange|damaged|wrong|broken)\b/.test(t)) {
       return "If your shirt arrives damaged or with the wrong design or size, email amenj8405@gmail.com within 30 days with a photo. We will reprint it or refund you. Made-to-order shirts cannot be exchanged for another size.";
+    }
+    if (/\b(quality|high quality|premium|fabric|material|cotton|soft|shrink|shrinkage|fit|wash|washing|care|iron|dryer|peel|crack|fade|fades|touch|feel|thick|thin|blank|ring-spun|ringspun|seam)\b/.test(t)) {
+      return "Our shirts are premium 100% combed ring-spun cotton (heather grey is 90% cotton, 10% polyester): 4.2 oz, pre-shrunk, side-seamed, modern retail fit, sizes S to XXL. The print is made from a high-resolution file, is soft, and does not crack or peel. Wash cold inside out, tumble dry low, and do not iron the print.";
+    }
+    if (/\b(size|sizes|measurement|measurements|chest|length|chart|small|medium|large|xl|xxl|fit)\b/.test(t)) {
+      return "Sizes are unisex, S to XXL. Chest width laid flat: S 18, M 20, L 22, XL 24, XXL 26 inches. Body length: S 27, M 28, L 29, XL 30, XXL 31 inches. The shirts are pre-shrunk, with a modern retail fit.";
     }
     if (/\b(price|cost|how much|fee|expensive|dollar|\$|shirt|shirts|tee|tees|t-shirt|t-shirts|tshirt|size|sizes)\b/.test(t)) {
       return "Each shirt costs " + PRICE_SHIRT + " in sizes S to XXL. US shipping is $4.99 for the first shirt and $2.40 for each extra shirt. Pay by debit card, credit card, or Cash App at https://cash.app/$amenjohnson13, then use the Make a shirt form to send your order.";

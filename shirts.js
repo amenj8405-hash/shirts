@@ -97,10 +97,12 @@
   // The shirt mockup is made in the page: a tee picture with the art on the
   // chest.
   function makeMockup(item, title) {
+    var colour = teeName(item);
     var mockup = el("div", "mockup");
+    mockup.setAttribute("data-tee", colour);
 
     var tee = el("img", "mockup-tee");
-    tee.src = "images/tee-" + teeName(item) + ".svg";
+    tee.src = "images/tee-" + colour + ".jpg";
     tee.alt = "";
     mockup.appendChild(tee);
 

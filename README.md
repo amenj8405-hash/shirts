@@ -20,6 +20,34 @@ price text in `index.html`, `order.js` (PRICE) and `support.js`.
 To change shipping, edit `SHIP_FIRST` and `SHIP_EXTRA` in `order.js`, and the
 shipping text in `index.html` and `support.js`.
 
+## Shirt quality and print specs
+
+The shop sells one premium shirt, in every design and every colour:
+
+- **Blank:** Bella+Canvas 3001 unisex tee, or the same quality from your print
+  partner. 100% Airlume combed ring-spun cotton (heather grey: 90% cotton,
+  10% polyester), 4.2 oz (142 g/m²), pre-shrunk, side-seamed, retail fit,
+  tear-away label. Sizes S to XXL.
+- **Size chart (inches, shirt laid flat):** chest width S 18, M 20, L 22,
+  XL 24, XXL 26. Body length S 27, M 28, L 29, XL 30, XXL 31.
+- **Print:** DTG (direct-to-garment) is the first choice: it is soft, moves
+  with the fabric, and does not crack or peel. DTF is the second choice if
+  DTG is not offered. Ask the print partner to print at 300 DPI or more.
+- **Print files:** do NOT print from the 960px web pictures in `shirts.json`.
+  For a painting, open its `design` link on Wikimedia Commons and download
+  the full-resolution file. The site needs about 3600 px on the short side
+  for a 12 inch print at 300 DPI. For the two football designs, the SVG files
+  in `images/designs/` are vector files and scale to any print size.
+- **Care note for each order:** wash cold inside out, tumble dry low, do not
+  iron the print, do not dry clean. Put this note in each shipped shirt.
+- **Check before you pay a print partner:** they must offer the premium blank
+  above, DTG, US printing and shipping, tracking numbers, and a free reprint
+  if they print the wrong design or size.
+
+The same facts are on the page in the Quality section (`#quality`) and in the
+support chat answers (`support.js`). If you change the blank or the print
+method, update all three places.
+
 ## Designs
 
 The shop sells eight designs. Six are famous paintings that are in the public
@@ -50,14 +78,21 @@ brand names: those are protected by copyright, trademark, or personality
 rights.
 
 How the card pictures work: the site does not store a photo of each shirt.
-`shirts.js` builds each card in the browser. It puts a tee picture from
-`images/` (`tee-cream.svg`, `tee-navy.svg`, `tee-sand.svg`, `tee-black.svg`,
-`tee-heather.svg` or `tee-white.svg`) behind the artwork from the `image` link
-in `shirts.json`. The paintings load from `upload.wikimedia.org`, so the
-Content Security Policy in `index.html` allows `https://upload.wikimedia.org`
-in `img-src`. If a picture fails to load, the card shows
-`images/shirt-placeholder-1.svg`. To add a design, add an entry to `shirts.json`
-with `tee`, `width`, `height`, `image`, and `design`.
+`shirts.js` builds each card in the browser. It puts a tee photo from
+`images/` (`tee-cream.jpg`, `tee-navy.jpg`, `tee-sand.jpg`, `tee-black.jpg`,
+`tee-heather.jpg` or `tee-white.jpg`, all 640 × 640 px) behind the artwork
+from the `image` link in `shirts.json`. Each tee photo has the same framing:
+the shirt fills the middle of the picture, so the art lands in the same place
+on every card. Light tees blend the art into the fabric with CSS
+`mix-blend-mode: multiply`; dark tees keep the art bright. The painting
+pictures load from `upload.wikimedia.org`, so the Content Security Policy in
+`index.html` allows `https://upload.wikimedia.org` in `img-src`. If a picture
+fails to load, the card shows `images/shirt-placeholder-1.svg`. To add a
+design, add an entry to `shirts.json` with `tee`, `width`, `height`, `image`,
+and `design`. To add a new tee colour, add a photo `images/tee-<colour>.jpg`
+with the same framing (shirt from about 8% to 92% across and 4% to 96% down),
+then add the colour to `TEES` in `shirts.js` and to the light or dark blend
+rule in `styles.css`.
 
 ## Launch offer (first 3 months)
 
@@ -82,15 +117,16 @@ in `index.html`, `order.js` and `support.js`.
 ## Files
 
 - `index.html` is the page. It has these sections: hero, Designs (`#designs`),
-  Make your shirt (`#make`), How it works (`#how`), Shipping and returns
+  Quality (`#quality`), Make your shirt (`#make`), How it works (`#how`), Shipping and returns
   (`#shipping`), Contact (`#contact`), and the support chat.
 - `shirts.json` is the list of designs for sale. `shirts.js` builds the design
   cards from this file. Each entry has `tee` (tee colour), `width` and `height`
   (art size, to pick the print shape), `image` (the artwork), and `design` (the
   print file or the Commons page).
-- `images/` holds the tee pictures (`tee-*.svg`) and the fallback picture
-  (`shirt-placeholder-1.svg`). `images/designs/` holds the two original
-  football designs. `images/shirts/` holds designs made by the shirt bot.
+- `images/` holds the tee photos (`tee-*.jpg`, made with an image tool; they
+  are our own pictures) and the fallback picture (`shirt-placeholder-1.svg`).
+  `images/designs/` holds the two original football designs. `images/shirts/`
+  holds designs made by the shirt bot.
 - `favicon.svg` is the small shop icon in the browser tab.
 - `order.js` runs the Make your shirt form. The buyer picks a shop design or
   "My own picture", a size, a number, a payment method (card or Cash App), and
@@ -139,11 +175,12 @@ can also sell the AI art downloads as digital products.
 1. Make a free account at https://fourthwall.com. There is no monthly fee.
 2. Set your shop name to **Dreamframe Tees**. Connect your bank account for
    payouts in Settings.
-3. Add each shirt as a product: choose a T-shirt (for example Gildan
-   Softstyle). For a painting, download the high-resolution file from its
-   Commons page (the `design` link in `shirts.json`). For a football design,
-   use the file in `images/designs/` (or `images/shirts/` for bot designs).
-   Turn on sizes S to XXL, set the price to $14.99, and publish.
+3. Add each shirt as a product: choose the premium tee (Bella+Canvas 3001
+   unisex, not a cheap heavy cotton tee). For a painting, download the
+   high-resolution file from its Commons page (the `design` link in
+   `shirts.json`). For a football design, use the file in `images/designs/`
+   (or `images/shirts/` for bot designs). Turn on sizes S to XXL, set the
+   price to $14.99, and publish.
 4. Check shipping in your shop settings. Fourthwall adds shipping at checkout.
    Make sure it matches $4.99 for the first shirt and $2.40 for each extra
    shirt, or raise the shirt price and turn on free shipping.
@@ -166,9 +203,9 @@ Printify is free. You pay for the shirt and shipping only when you place an
 order.
 
 1. Make a free account at https://printify.com.
-2. Make a product: pick a T-shirt (the Gildan 64000 Softstyle or Gildan 5000
-   Heavy Cotton are cheap), upload the design file, and pick a US print
-   provider.
+2. Make a product: pick the premium tee (Bella+Canvas 3001 unisex), upload
+   the high-resolution design file, and pick a US print provider that does
+   DTG printing.
 3. Set the retail price to $14.99.
 4. When a buyer pays, create a manual order in Printify. Copy the name,
    shipping address, design, and size from the order email, and place the
