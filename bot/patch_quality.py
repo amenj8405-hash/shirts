@@ -21,10 +21,9 @@ if new_nav not in s:
     s = s.replace(old_nav, new_nav)
 s, n = re.subn(
     r'<div class="mockup">(\s*<img class="mockup-tee" src="images/tee-(\w+)\.svg")',
-    r'<div class="mockup" data-tee="\2">\1",
+    r'<div class="mockup" data-tee="\2">\1',
     s,
 )
-s = s.replace('images/tee-', 'images/tee-')
 s = re.sub(r'(class="mockup-tee" src="images/tee-\w+)\.svg"', r'\1.jpg"', s)
 s = s.replace(' cotton tee.</p>', ' premium cotton tee.</p>')
 s = s.replace('Soft cotton tees,', 'Premium cotton tees,')
