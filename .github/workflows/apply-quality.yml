@@ -1,3 +1,4 @@
+# Re-run after the script fix.
 name: Apply quality page update (one time)
 
 on:
