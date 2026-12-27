@@ -1,0 +1,112 @@
+name: Add tee photos (one time)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/add-tee-photos.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Pillow
+        run: pip install pillow
+      - name: Fetch and prepare tee photos
+        run: |
+          python3 - <<'PY'
+          import io, urllib.request
+          from PIL import Image
+
+          SOURCES = {
+              "white": ("e707711b-07fd-4d25-aa88-36447bcb9abf", 80),
+              "cream": ("be0f305e-5b51-49b4-a4f5-47fa29697969", 80),
+              "sand": ("5e2a0457-53cc-4c3a-a5d2-ea698ffa1751", 80),
+              "black": ("4b864bea-623e-4f60-9ea8-625f9d9e488a", 80),
+              "navy": ("dab8deca-c9ea-4270-a1f8-746e039606b8", 80),
+              "heather": ("3ffb9541-fc8b-486b-a0b9-607d566bfb00", 68),
+          }
+          TW, TH = 856, 960
+          OX, OY = 84, 44
+
+          def fetch(uid):
+              url = "https://www.codebuff.com/api/v1/generate-image/" + uid + ".jpg"
+              req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+              with urllib.request.urlopen(req, timeout=60) as r:
+                  return Image.open(io.BytesIO(r.read())).convert("RGB")
+
+          def prepare(key, uid, quality):
+              im = fetch(uid)
+              w, h = im.size
+              px = im.load()
+              corners = []
+              for (x0, y0) in [(4, 4), (w - 12, 4), (4, h - 12), (w - 12, h - 12)]:
+                  r = g = b = 0
+                  n = 0
+                  for x in range(x0, x0 + 8):
+                      for y in range(y0, y0 + 8):
+                          p = px[x, y]
+                          r += p[0]; g += p[1]; b += p[2]; n += 1
+                  corners.append((r / n, g / n, b / n))
+              small = im.resize((256, 256))
+              sp = small.load()
+              tl, tr, bl, br = corners
+              minx, miny, maxx, maxy = 256, 256, 0, 0
+              for y in range(256):
+                  v = y / 255.0
+                  for x in range(256):
+                      u = x / 255.0
+                      c = []
+                      for i in range(3):
+                          top = tl[i] * (1 - u) + tr[i] * u
+                          bot = bl[i] * (1 - u) + br[i] * u
+                          c.append(top * (1 - v) + bot * v)
+                      p = sp[x, y]
+                      if max(abs(p[0] - c[0]), abs(p[1] - c[1]), abs(p[2] - c[2])) > 22:
+                          minx = min(minx, x); maxx = max(maxx, x)
+                          miny = min(miny, y); maxy = max(maxy, y)
+              box = (minx * 4, miny * 4, (maxx + 1) * 4, (maxy + 1) * 4)
+              bw, bh = box[2] - box[0], box[3] - box[1]
+              s = min(TW / bw, TH / bh)
+              nw, nh = int(round(w * s)), int(round(h * s))
+              big = im.resize((nw, nh), Image.LANCZOS)
+              bcx = (box[0] + box[2]) / 2 * s
+              bcy = (box[1] + box[3]) / 2 * s
+              ox = int(round(OX + TW / 2 - bcx))
+              oy = int(round(OY + TH / 2 - bcy))
+              bgc = tuple(int(round(v)) for v in tl)
+              canvas = Image.new("RGB", (1024, 1024), bgc)
+              canvas.paste(big, (ox, oy))
+              if ox > 0:
+                  canvas.paste(canvas.crop((ox, 0, ox + 1, 1024)).resize((ox + 8, 1024)), (0, 0))
+              if ox + nw < 1024:
+                  wdt = 1024 - (ox + nw)
+                  canvas.paste(canvas.crop((ox + nw - 1, 0, ox + nw, 1024)).resize((wdt + 8, 1024)), (ox + nw - 8, 0))
+              if oy > 0:
+                  canvas.paste(canvas.crop((0, oy, 1024, oy + 1)).resize((1024, oy + 8)), (0, 0))
+              if oy + nh < 1024:
+                  hgt = 1024 - (oy + nh)
+                  canvas.paste(canvas.crop((0, oy + nh - 1, 1024, oy + nh)).resize((1024, hgt + 8)), (0, oy + nh - 8))
+              out = canvas.resize((640, 640), Image.LANCZOS)
+              path = "images/tee-" + key + ".jpg"
+              out.save(path, quality=quality, optimize=True, progressive=True)
+              print("saved", path)
+
+          for key, (uid, q) in SOURCES.items():
+              prepare(key, uid, q)
+          PY
+      - name: Commit photos
+        run: |
+          git config user.name "Dreamframe bot"
+          git config user.email "amenj8405@gmail.com"
+          git add images/tee-white.jpg images/tee-cream.jpg images/tee-sand.jpg images/tee-black.jpg images/tee-navy.jpg images/tee-heather.jpg
+          if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
+          git commit -m "Add studio tee photos for the shirt cards"
+          git push
